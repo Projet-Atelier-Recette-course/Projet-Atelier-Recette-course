@@ -35,9 +35,9 @@ function euros(montant) {
 }
 
 
-// =============================
+
 // PRIX ESTIMÉ D'UN INGRÉDIENT
-// =============================
+
 
 function prixIngredient(recette) {
 
@@ -46,9 +46,9 @@ function prixIngredient(recette) {
 }
 
 
-// =============================
+
 // CALCUL DU PRIX D'UNE RECETTE
-// =============================
+
 
 function calculerPrixRecette(recette) {
 
@@ -69,9 +69,9 @@ function calculerPrixRecette(recette) {
 }
 
 
-// =============================
+
 // SAUVEGARDER LES DONNÉES
-// =============================
+
 
 function sauvegarder() {
 
@@ -82,9 +82,9 @@ function sauvegarder() {
 }
 
 
-// =============================
+
 // AFFICHER LES RECETTES
-// =============================
+
 
 function afficherCourses() {
 
@@ -123,9 +123,9 @@ function afficherCourses() {
         totalGeneral += totalRecette;
 
 
-        // =============================
+        
         // AFFICHER LES INGRÉDIENTS
-        // =============================
+        
 
         const ingredientsHTML = recette.ingredients.map((ingredient, indexIngredient) => {
 
@@ -189,9 +189,9 @@ function afficherCourses() {
         }).join("");
 
 
-        // =============================
+        
         // CRÉER LA CARTE
-        // =============================
+       
 
         listeCourses.insertAdjacentHTML("beforeend", `
 
@@ -348,9 +348,9 @@ function afficherCourses() {
 }
 
 
-// =============================
+
 // GESTION DES BOUTONS
-// =============================
+
 
 listeCourses.addEventListener("click", function (e) {
 
@@ -371,9 +371,9 @@ listeCourses.addEventListener("click", function (e) {
     const action = bouton.dataset.action;
 
 
-    // =============================
+   
     // SUPPRIMER UNE RECETTE
-    // =============================
+   
 
     if (action === "supprimer-recette") {
 
@@ -382,9 +382,9 @@ listeCourses.addEventListener("click", function (e) {
     }
 
 
-    // =============================
+    
     // AJOUTER UNE RECETTE
-    // =============================
+    
 
     if (action === "plus-recette") {
 
@@ -393,9 +393,9 @@ listeCourses.addEventListener("click", function (e) {
     }
 
 
-    // =============================
+    
     // DIMINUER UNE RECETTE
-    // =============================
+    
 
     if (action === "moins-recette") {
 
@@ -414,9 +414,9 @@ listeCourses.addEventListener("click", function (e) {
     }
 
 
-    // =============================
+   
     // GESTION DES INGRÉDIENTS
-    // =============================
+    
 
     if (
         action === "plus-ingredient" ||
@@ -461,9 +461,9 @@ listeCourses.addEventListener("click", function (e) {
 });
 
 
-// =============================
+
 // COMMENCER À CUISINER
-// =============================
+
 
 document.getElementById("commencerCuisine").addEventListener("click", function () {
 
@@ -477,8 +477,8 @@ document.getElementById("commencerCuisine").addEventListener("click", function (
 });
 
 
-// =============================
+
 // AFFICHAGE AU CHARGEMENT
-// =============================
+
 
 afficherCourses();

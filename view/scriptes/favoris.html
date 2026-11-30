@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>MyCulina - Mes favoris</title>
+
+    <!-- BOOTSTRAP -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS PERSONNEL -->
+
+    <link rel="stylesheet" href="../style/favoris.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-myculina sticky-top">
+
+        <div class="container">
+
+            <!-- LOGO -->
+
+            <a class="navbar-brand fw-bold fs-3" href="recette.html">
+
+                <i class="bi bi-egg-fried"></i> MyCulina
+
+            </a>
+
+
+            <!-- MENU HAMBURGER -->
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuNavbar"
+                aria-controls="menuNavbar"
+                aria-expanded="false"
+                aria-label="Ouvrir le menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+            <!-- LIENS NAVBAR -->
+
+            <div class="collapse navbar-collapse" id="menuNavbar">
+
+                <ul class="navbar-nav ms-auto gap-lg-3 text-center">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="index.html">
+
+                            <i class="bi bi-house-door"></i>
+                            Accueil
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="recette.html">
+
+                            <i class="bi bi-journal-bookmark"></i>
+                            Recettes
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="course.html">
+
+                            <i class="bi bi-basket"></i>
+                            Course
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link active" href="favoris.html">
+
+                            <i class="bi bi-heart-fill"></i>
+                            Favoris
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="profil.html">
+
+                            <i class="bi bi-person"></i>
+                            Profil
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- CONTENU PRINCIPAL -->
+
+    <main class="container py-5">
+
+        <!-- TITRE DE LA PAGE -->
+
+        <section class="d-flex flex-wrap justify-content-between
+            align-items-center gap-3 mb-4">
+
+            <div>
+
+                <h1 class="fw-bold titre-page">
+
+                    Mes recettes favorites ❤️
+
+                </h1>
+
+                <p class="text-secondary mb-0">
+
+                    Retrouve ici toutes tes recettes préférées.
+
+                </p>
+
+            </div>
+
+
+            <a href="recette.html"
+                class="btn btn-outline-success rounded-pill px-4">
+
+                <i class="bi bi-plus-lg"></i>
+
+                Ajouter une recette
+
+            </a>
+
+        </section>
+
+
+        <!-- NOMBRE DE FAVORIS -->
+
+        <p id="nombreFavoris" class="fw-bold text-success mb-4">
+
+            0 recette favorite
+
+        </p>
+
+
+        <!-- MESSAGE SI AUCUN FAVORI -->
+
+        <section id="messageVide"
+            class="bg-white rounded-4 shadow-sm text-center p-5 d-none">
+
+            <i class="bi bi-heart coeur-vide"></i>
+
+            <h2 class="h4 fw-bold mt-3">
+
+                Tu n'as pas encore de favoris
+
+            </h2>
+
+            <p class="text-secondary">
+
+                Ajoute tes recettes préférées en cliquant sur leur cœur.
+
+            </p>
+
+            <a href="recette.html"
+                class="btn btn-success rounded-pill px-4">
+
+                Découvrir les recettes
+
+            </a>
+
+        </section>
+
+
+        <!-- CARTES DES RECETTES FAVORITES -->
+
+        <section id="listeFavoris"
+            class="row row-cols-1 row-cols-sm-2
+            row-cols-lg-3 row-cols-xl-4 g-4">
+
+            <!-- Les cartes seront créées automatiquement en JavaScript -->
+
+        </section>
+
+    </main>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- JAVASCRIPT PERSONNEL -->
+
+    <script src="../page/favoris.js"></script>
+
+</body>
+
+</html>
