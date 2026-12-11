@@ -1,11 +1,14 @@
+// Tableau // Tableau des 7 jours de la semaine (pratique pour faire des boucles facilement)
 var joursSemaine = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 
+// Cache les 3 grandes parties de la page pour n'en afficher qu'une à la fois
 function cacherSections() {
   document.getElementById("partieAuth").classList.add("cache");
   document.getElementById("partieInfosBase").classList.add("cache");
   document.getElementById("partieProfilComplet").classList.add("cache");
 }
 
+// Permet de passer de l'écran "Connexion" à l'écran "Inscription"
 function changerFormulaire(mode) {
   cacherSections();
   document.getElementById("partieAuth").classList.remove("cache");
@@ -22,23 +25,26 @@ function changerFormulaire(mode) {
   }
 }
 
+// Vérifie grossièrement que l'email contient bien "@" et un "." après "@"
 function emailValide(email) {
   return email.indexOf("@") > 0 && email.indexOf(".") > email.indexOf("@") + 1;
 }
 
-/* Empêche de taper "-", "+" ou "e" dans les champs numériques positifs */
+// Empêche de taper "-", "+" ou "e" dans l'âge, la taille et le poids
 function bloquerSignesNegatifs() {
   var ids = ["infoAge", "infoTaille", "infoPoids"];
   for (var i = 0; i < ids.length; i++) {
     var el = document.getElementById(ids[i]);
     if (!el) continue;
 
+    // Bloque la touche dès qu'on appuie dessus au clavier
     el.addEventListener("keydown", function (e) {
       if (e.key === "-" || e.key === "+" || e.key === "e" || e.key === "E") {
         e.preventDefault();
       }
     });
 
+    // Nettoie si un "-" s'est quand même glissé (ex: copier-coller)
     el.addEventListener("input", function () {
       if (this.value.indexOf("-") !== -1) {
         this.value = this.value.replace(/-/g, "");
@@ -50,6 +56,7 @@ function bloquerSignesNegatifs() {
   }
 }
 
+// Crée un compte et l'enregistre dans le navigateur (localStorage)
 function inscription() {
   var nom = document.getElementById("regNom").value.trim();
   var email = document.getElementById("regEmail").value.trim();
@@ -70,6 +77,7 @@ function inscription() {
     return;
   }
 
+  // JSON.stringify transforme l'objet en texte pour le mettre dans localStorage
   localStorage.setItem("compteMyCulina", JSON.stringify({ nom: nom, email: email, mdp: mdp }));
   localStorage.setItem("connecteMyCulina", "oui");
   document.getElementById("btnDeconnexion").classList.remove("cache");
@@ -77,9 +85,11 @@ function inscription() {
   afficherInfosBase();
 }
 
+// Vérifie l'email et le mot de passe avec le compte enregistré en local
 function connexion() {
   var email = document.getElementById("loginEmail").value.trim();
   var mdp = document.getElementById("loginMdp").value;
+  // JSON.parse refait un objet JavaScript à partir du texte sauvegardé
   var compte = JSON.parse(localStorage.getItem("compteMyCulina"));
 
   if (!compte) {
@@ -100,6 +110,7 @@ function connexion() {
   localStorage.setItem("connecteMyCulina", "oui");
   document.getElementById("btnDeconnexion").classList.remove("cache");
 
+  // Si les infos perso sont déjà valides, on ouvre directement le profil
   var infos = infosValidesOuNull(JSON.parse(localStorage.getItem("infosProfilMyCulina")));
   if (infos) {
     ouvrirVueProfil();
@@ -109,6 +120,7 @@ function connexion() {
   }
 }
 
+// Vérifie que l'âge, la taille et le poids sont dans des valeurs réalistes
 function infosValidesOuNull(infos) {
   if (!infos) return null;
   var ageOk = typeof infos.age === "number" && infos.age >= 1 && infos.age <= 120;
@@ -118,12 +130,14 @@ function infosValidesOuNull(infos) {
   return infos;
 }
 
+// Affiche le formulaire des informations de base (âge, taille, poids, objectif)
 function afficherInfosBase() {
   cacherSections();
   document.getElementById("partieInfosBase").classList.remove("cache");
   document.getElementById("messageInfos").textContent = "";
 }
 
+// Valide et enregistre les informations de base de l'utilisateur
 function enregistrerInfosBase() {
   var nom = document.getElementById("infoNom").value.trim();
   var ageBrut = document.getElementById("infoAge").value.trim();
@@ -166,6 +180,7 @@ function enregistrerInfosBase() {
   ouvrirVueProfil();
 }
 
+// Formule classique de l'IMC : poids (kg) / taille en mètres au carré
 function calculerImc(poids, tailleCm) {
   if (!poids || !tailleCm || poids <= 0 || tailleCm <= 0) return "--";
   var m = tailleCm / 100;
@@ -174,6 +189,7 @@ function calculerImc(poids, tailleCm) {
   return imc.toFixed(1);
 }
 
+// Récupère le planning de la semaine (ou un planning par défaut la première fois)
 function getSemaine() {
   var saved = JSON.parse(localStorage.getItem("semaineMyCulina"));
   if (saved) return saved;
@@ -189,6 +205,7 @@ function getSemaine() {
   };
 }
 
+// Génère les 7 petites cartes (Lundi à Dimanche) dans la page
 function afficherSemaine() {
   var semaine = getSemaine();
   var zone = document.getElementById("listeSemaine");
@@ -216,6 +233,7 @@ function afficherSemaine() {
   }
 }
 
+// Lit les champs des 7 jours, sauvegarde la semaine et recalcule le budget / score healthy
 function enregistrerSemaine() {
   var nouvelleSemaine = {};
 
@@ -236,6 +254,7 @@ function enregistrerSemaine() {
   mettreAJourSuivis();
 }
 
+// Calcule et affiche le pourcentage healthy et les totaux de budget (semaine, mois, jour)
 function mettreAJourSuivis() {
   var semaine = getSemaine();
   var countHealthy = 0;
@@ -279,6 +298,7 @@ function mettreAJourSuivis() {
   }
 }
 
+// Affiche la page profil complète si l'utilisateur est bien connecté
 function ouvrirVueProfil() {
   if (localStorage.getItem("connecteMyCulina") !== "oui") {
     changerFormulaire("connexion");
@@ -289,7 +309,7 @@ function ouvrirVueProfil() {
   var infosBrutes = JSON.parse(localStorage.getItem("infosProfilMyCulina"));
   var infos = infosValidesOuNull(infosBrutes);
 
-  /* Si les anciennes infos enregistrées contiennent un âge négatif ou invalide, on repasse par le formulaire propre */
+  // Si les anciennes infos enregistrées sont invalides, on renvoie vers le formulaire propre
   if (!infos) {
     localStorage.removeItem("infosProfilMyCulina");
     document.getElementById("infoNom").value = (infosBrutes && infosBrutes.nom) || (compte ? compte.nom : "");
@@ -317,6 +337,7 @@ function ouvrirVueProfil() {
     "<strong>Objectif :</strong> " + (infos.objectif ? infos.objectif : "Non précisé");
 
   afficherSemaine();
+  afficherRecettesPerso(); // Affiche les recettes personnelles ajoutées par l'utilisateur
   mettreAJourSuivis();
 
   var evalData = JSON.parse(localStorage.getItem("evaluationMyCulina"));
@@ -326,6 +347,7 @@ function ouvrirVueProfil() {
   }
 }
 
+// Rouvre le formulaire des infos de base pré-rempli pour pouvoir les modifier
 function modifierInfos() {
   var infos = infosValidesOuNull(JSON.parse(localStorage.getItem("infosProfilMyCulina"))) || {};
   var compte = JSON.parse(localStorage.getItem("compteMyCulina")) || {};
@@ -338,6 +360,7 @@ function modifierInfos() {
   afficherInfosBase();
 }
 
+// Enregistre la note et le commentaire de l'utilisateur sur l'appli
 function enregistrerEvaluation() {
   var note = document.getElementById("noteApp").value;
   var avis = document.getElementById("avisApp").value.trim();
@@ -351,12 +374,101 @@ function enregistrerEvaluation() {
   document.getElementById("messageEval").textContent = "Avis enregistré (" + note + "/5).";
 }
 
+// Déconnecte l'utilisateur et revient à l'écran de connexion
 function deconnexion() {
   localStorage.removeItem("connecteMyCulina");
   document.getElementById("btnDeconnexion").classList.add("cache");
   changerFormulaire("connexion");
 }
 
+/* =========================================
+   DÉFI DU PROF : MES RECETTES PERSONNELLES
+   Permet à l'utilisateur d'ajouter et supprimer
+   ses propres recettes sur son profil (sans publier)
+   ========================================= */
+
+// Récupère le tableau des recettes perso dans localStorage (ou [] s'il n'y en a pas)
+function getRecettesPerso() {
+  var saved = JSON.parse(localStorage.getItem("mesRecettesMyCulina"));
+  if (!Array.isArray(saved)) {
+    return [];
+  }
+  return saved;
+}
+
+// Ajoute une nouvelle recette perso à partir des champs du formulaire
+function ajouterRecettePerso() {
+  var titre = document.getElementById("titreRecettePerso").value.trim();
+  var ingredients = document.getElementById("ingredientsRecettePerso").value.trim();
+  var etapes = document.getElementById("etapesRecettePerso").value.trim();
+  var msg = document.getElementById("messageRecettePerso");
+
+  // On demande au minimum un nom et des ingrédients
+  if (!titre || !ingredients) {
+    msg.textContent = "Merci d'indiquer au moins le nom de la recette et les ingrédients.";
+    return;
+  }
+
+  var recettes = getRecettesPerso();
+
+  // .push() ajoute la nouvelle recette à la fin du tableau
+  recettes.push({
+    titre: titre,
+    ingredients: ingredients,
+    etapes: etapes
+  });
+
+  localStorage.setItem("mesRecettesMyCulina", JSON.stringify(recettes));
+
+  // On vide les champs pour en ajouter une autre facilement
+  document.getElementById("titreRecettePerso").value = "";
+  document.getElementById("ingredientsRecettePerso").value = "";
+  document.getElementById("etapesRecettePerso").value = "";
+
+  msg.textContent = "Recette ajoutée à ton profil !";
+  afficherRecettesPerso();
+}
+
+// Supprime la recette à la position "index" puis met à jour l'affichage
+function supprimerRecettePerso(index) {
+  var recettes = getRecettesPerso();
+  recettes.splice(index, 1);
+  localStorage.setItem("mesRecettesMyCulina", JSON.stringify(recettes));
+  afficherRecettesPerso();
+}
+
+// Affiche la liste des recettes personnelles sous le formulaire
+function afficherRecettesPerso() {
+  var zone = document.getElementById("listeRecettesPerso");
+  if (!zone) return;
+
+  var recettes = getRecettesPerso();
+  zone.innerHTML = "";
+
+  if (recettes.length === 0) {
+    zone.innerHTML = '<div class="summary-box">Aucune recette ajoutée pour l\'instant.</div>';
+    return;
+  }
+
+  // Boucle sur chaque recette pour créer un petit bloc d'affichage
+  for (var i = 0; i < recettes.length; i++) {
+    var r = recettes[i];
+    var carte = document.createElement("div");
+    carte.className = "summary-box top-space";
+
+    carte.innerHTML =
+      "<strong>" + r.titre + "</strong><br>" +
+      "<span><strong>Ingrédients :</strong> " + r.ingredients + "</span>" +
+      (r.etapes ? "<br><span><strong>Préparation :</strong> " + r.etapes + "</span>" : "") +
+      '<div class="top-space">' +
+      '<button type="button" class="btn-soft" onclick="supprimerRecettePerso(' + i + ')">Supprimer</button>' +
+      "</div>";
+
+    zone.appendChild(carte);
+  }
+}
+
+// --- Démarrage au chargement de la page ---
 bloquerSignesNegatifs();
 
 if (localStorage.getItem("connecteMyCulina") === "oui") {

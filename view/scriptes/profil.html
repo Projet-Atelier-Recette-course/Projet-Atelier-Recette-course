@@ -8,14 +8,19 @@
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <h1>MyCulina</h1>
-      <span class="tag-pill">Profil</span>
-    </div>
-    <button id="btnDeconnexion" class="btn-ghost cache" type="button" onclick="deconnexion()">Déconnexion</button>
-  </header>
+  <!-- Barre de navigation verte connectée aux autres pages du projet -->
+  <nav class="navbar-profil">
+    <a href="recette.html" class="nav-lien-profil">Accueil</a>
+    <a href="recette.html" class="nav-lien-profil">Recettes</a>
+    <a href="course.html" class="nav-lien-profil">Course</a>
+    <a href="favoris.html" class="nav-lien-profil">Favoris</a>
+    <a href="profil.html" class="nav-lien-profil actif">Profil</a>
+
+    <!-- Bouton déconnexion (affiché uniquement quand on est connecté) -->
+    <button id="btnDeconnexion" class="btn-deconnexion-profil cache" type="button" onclick="deconnexion()">
+      Déconnexion
+    </button>
+  </nav>
 
   <main class="container">
 
@@ -169,15 +174,32 @@
         <p id="messageEval" class="message"></p>
       </div>
 
+      <!-- Défi du prof : Mes recettes personnelles -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Mes recettes</h2>
+          <span class="hint-chip">Ajout personnel</span>
+        </div>
+        <p class="subtitle">Ajoute ici tes propres recettes facilement (enregistrées sur ton profil).</p>
+
+        <label for="titreRecettePerso">Nom de la recette</label>
+        <input type="text" id="titreRecettePerso" placeholder="Ex : Crêpes rapides du dimanche">
+
+        <label for="ingredientsRecettePerso">Ingrédients</label>
+        <input type="text" id="ingredientsRecettePerso" placeholder="Ex : 250g farine, 3 œufs, 50cl lait">
+
+        <label for="etapesRecettePerso">Préparation (optionnel)</label>
+        <input type="text" id="etapesRecettePerso" placeholder="Ex : Mélanger puis cuire à la poêle">
+
+        <button class="btn-primary" type="button" onclick="ajouterRecettePerso()">Ajouter ma recette</button>
+        <p id="messageRecettePerso" class="message"></p>
+
+        <div id="listeRecettesPerso" class="top-space"></div>
+      </div>
+
     </section>
 
   </main>
-
-  <nav class="bottom-nav">
-    <a href="../contoler/index.html/page_recette.html" class="nav-item">Recettes</a>
-    <a href="../contoler/index.html/page_Details.html" class="nav-item">Détails</a>
-    <button type="button" class="nav-item active" onclick="ouvrirVueProfil()">Profil</button>
-  </nav>
 
   <script src="../page/profil.js"></script>
 </body>

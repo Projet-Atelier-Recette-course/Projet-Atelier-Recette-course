@@ -1,3 +1,7 @@
+/* =========================================
+   PARAMÈTRES GÉNÉRAUX DE LA PAGE PROFIL
+   ========================================= */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,44 +10,70 @@
 }
 
 body {
-  background: #f5f7fb;
+  background: #fbf7ee; 
   color: #1e293b;
-  padding-bottom: 85px;
+  padding-bottom: 40px;
 }
 
+/* Classe utilitaire pour cacher un bloc */
 .cache {
   display: none !important;
 }
 
-.topbar {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 14px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+/* =========================================
+   BARRE DE NAVIGATION VERTE 
+   ========================================= */
 
-.brand {
+.navbar-profil {
+  background-color: #328957;
+  padding: 12px 20px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
-.brand-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #16a34a;
+.nav-lien-profil {
+  color: #e6f4ea;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 8px;
 }
 
-.tag-pill {
-  background: #dcfce7;
-  color: #166534;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
+.nav-lien-profil:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
 }
+
+/* Lien de la page actuelle (Profil) */
+.nav-lien-profil.actif {
+  background-color: #ffffff;
+  color: #328957;
+}
+
+/* Bouton déconnexion placé à droite */
+.btn-deconnexion-profil {
+  margin-left: auto;
+  background-color: #ffffff;
+  color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-deconnexion-profil:hover {
+  background-color: #fee2e2;
+}
+
+/* =========================================
+   CONTENEUR ET CARTES
+   ========================================= */
 
 .container {
   max-width: 900px;
@@ -84,6 +114,10 @@ body {
   font-size: 14px;
 }
 
+/* =========================================
+   FORMULAIRES ET BOUTONS
+   ========================================= */
+
 label {
   display: block;
   font-size: 14px;
@@ -102,8 +136,7 @@ select {
 
 .btn-primary,
 .btn-secondary,
-.btn-soft,
-.btn-ghost {
+.btn-soft {
   cursor: pointer;
   border: none;
   border-radius: 8px;
@@ -115,8 +148,12 @@ select {
   width: 100%;
   margin-top: 16px;
   padding: 11px 16px;
-  background: #16a34a;
+  background: #328957;
   color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #286b43;
 }
 
 .btn-secondary {
@@ -132,16 +169,10 @@ select {
   color: #1e293b;
 }
 
-.btn-ghost {
-  padding: 8px 12px;
-  background: transparent;
-  color: #dc2626;
-}
-
 .link-btn {
   background: none;
   border: none;
-  color: #16a34a;
+  color: #328957;
   text-decoration: underline;
   cursor: pointer;
   font-size: 14px;
@@ -155,12 +186,16 @@ select {
 .message {
   margin-top: 10px;
   font-size: 14px;
-  color: #16a34a;
+  color: #328957;
 }
 
 .erreur-texte {
   color: #dc2626;
 }
+
+/* =========================================
+   GRILLES, INFOS, HEALTHY ET BUDGET
+   ========================================= */
 
 .two-cols {
   display: grid;
@@ -198,7 +233,7 @@ select {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: #16a34a;
+  background: #328957;
   transition: width 0.25s ease;
 }
 
@@ -238,6 +273,10 @@ select {
 .stat-value {
   font-size: 20px;
 }
+
+/* =========================================
+   PLANNING DE LA SEMAINE
+   ========================================= */
 
 .week-grid {
   display: grid;
@@ -281,30 +320,4 @@ select {
 
 .healthy-check input {
   width: auto;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  display: flex;
-  justify-content: space-around;
-  padding: 10px;
-}
-
-.nav-item {
-  text-decoration: none;
-  color: #64748b;
-  background: none;
-  border: none;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.nav-item.active {
-  color: #16a34a;
 }
