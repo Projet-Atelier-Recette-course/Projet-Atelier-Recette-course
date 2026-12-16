@@ -1,3 +1,4 @@
+
 // =============================
 // TOUTES LES RECETTES
 // =============================
@@ -164,14 +165,29 @@ const recettes = {
 
 const parametres = new URLSearchParams(window.location.search);
 
-const id = parametres.get("id");
+let id = parametres.get("id");
+
+
+// SI AUCUN ID N'EST PRÉSENT DANS L'URL
+
+if (!id) {
+
+    id = localStorage.getItem("derniereRecette") || "1";
+
+    if (!Object.hasOwn(recettes, id)) {
+
+        id = "1";
+
+    }
+
+}
 
 
 // =============================
 // RECHERCHER LA RECETTE
 // =============================
 
-const recette = recettes[id];
+const recette = Object.hasOwn(recettes, id) ? recettes[id] : null;
 
 
 // =============================
@@ -180,12 +196,19 @@ const recette = recettes[id];
 
 let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
 
+favoris = favoris.map(String);
+
 
 // =============================
 // AFFICHER LA RECETTE
 // =============================
 
 if (recette) {
+
+    // MÉMORISER LA RECETTE CONSULTÉE
+
+    localStorage.setItem("derniereRecette", id);
+
 
     // IMAGE ET TITRE
 
@@ -299,6 +322,10 @@ if (recette) {
 
             boutonFavori.classList.add("actif");
 
+            boutonFavori.setAttribute("aria-pressed", "true");
+
+            boutonFavori.setAttribute("aria-label", "Retirer des favoris");
+
         } else {
 
             coeur.classList.remove("bi-heart-fill");
@@ -306,6 +333,10 @@ if (recette) {
             coeur.classList.add("bi-heart");
 
             boutonFavori.classList.remove("actif");
+
+            boutonFavori.setAttribute("aria-pressed", "false");
+
+            boutonFavori.setAttribute("aria-label", "Ajouter aux favoris");
 
         }
 
@@ -315,6 +346,10 @@ if (recette) {
     // CLIQUER SUR LE FAVORI
 
     boutonFavori.addEventListener("click", function () {
+
+        favoris = JSON.parse(localStorage.getItem("favoris")) || [];
+
+        favoris = favoris.map(String);
 
         if (favoris.includes(id)) {
 
@@ -331,7 +366,6 @@ if (recette) {
         afficherFavori();
 
     });
-
 
     afficherFavori();
 
@@ -382,7 +416,9 @@ if (recette) {
                 temps: recette.temps,
 
                 prixPersonne: Number(
+
                     recette.prix.replace(",", ".").replace(" €", "")
+
                 ),
 
                 quantiteRecette: 1,
@@ -437,7 +473,7 @@ if (recette) {
 
             <a href="recette.html" class="btn btn-success rounded-pill">
 
-                Retour aux recettes
+                Retour aux plats
 
             </a>
 

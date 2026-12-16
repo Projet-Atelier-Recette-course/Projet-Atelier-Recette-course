@@ -1,34 +1,68 @@
 
-/* ============================= */
+/* ================================= */
 /* STYLE GÉNÉRAL */
-/* ============================= */
+/* ================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body {
     background-color: #fbf7ee;
     color: #26352a;
+    font-family: Arial, sans-serif;
     min-height: 100vh;
 }
 
 
-/* ============================= */
-/* NAVBAR */
-/* ============================= */
+/* ================================= */
+/* NAVBAR MYCULINA */
+/* ================================= */
 
 .navbar-myculina {
-    background-color: #438b5b;
+    background-color: #328957;
+    padding: 8px 0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
-.navbar-myculina .navbar-brand {
-    color: white;
+.navbar-myculina .navbar-nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.navbar-myculina .nav-item {
+    text-align: center;
 }
 
 .navbar-myculina .nav-link {
-    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    color: #c5dfce;
+    font-size: 16px;
+    padding: 5px 10px;
+
     transition: 0.3s;
 }
 
+.navbar-myculina .nav-link i {
+    font-size: 25px;
+}
+
+.navbar-myculina .nav-link span {
+    font-size: 16px;
+}
+
 .navbar-myculina .nav-link:hover {
-    color: #e0edda;
+    color: white;
+    transform: translateY(-2px);
 }
 
 .navbar-myculina .nav-link.active {
@@ -37,18 +71,31 @@ body {
 }
 
 
-/* ============================= */
+/* ================================= */
+/* MENU HAMBURGER */
+/* ================================= */
+
+.navbar-myculina .navbar-toggler {
+    border: 1px solid white;
+}
+
+.navbar-myculina .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+
+/* ================================= */
 /* TITRE */
-/* ============================= */
+/* ================================= */
 
 .titre-page {
     color: #26352a;
 }
 
 
-/* ============================= */
+/* ================================= */
 /* CARTES RECETTES */
-/* ============================= */
+/* ================================= */
 
 .recette-course {
     border: 1px solid #e8e6dd;
@@ -67,7 +114,9 @@ body {
 }
 
 
+/* ================================= */
 /* IMAGE */
+/* ================================= */
 
 .photo-recette {
     width: 100%;
@@ -78,7 +127,9 @@ body {
 }
 
 
+/* ================================= */
 /* NOM RECETTE */
+/* ================================= */
 
 .nom-recette {
     color: #26352a;
@@ -86,7 +137,9 @@ body {
 }
 
 
+/* ================================= */
 /* PRIX */
+/* ================================= */
 
 .prix-recette {
     color: #438b5b;
@@ -95,9 +148,9 @@ body {
 }
 
 
-/* ============================= */
+/* ================================= */
 /* BOUTONS QUANTITÉ RECETTE */
-/* ============================= */
+/* ================================= */
 
 .controle-quantite {
     display: inline-flex;
@@ -105,7 +158,6 @@ body {
     gap: 12px;
 
     background-color: #f2f5ed;
-
     border-radius: 30px;
 
     padding: 5px 8px;
@@ -126,6 +178,7 @@ body {
     justify-content: center;
     align-items: center;
 
+    cursor: pointer;
     transition: 0.2s;
 }
 
@@ -134,9 +187,9 @@ body {
 }
 
 
-/* ============================= */
-/* INGREDIENTS */
-/* ============================= */
+/* ================================= */
+/* INGRÉDIENTS */
+/* ================================= */
 
 .ligne-ingredient {
     display: flex;
@@ -144,7 +197,6 @@ body {
     justify-content: space-between;
 
     gap: 12px;
-
     padding: 10px 0;
 
     border-bottom: 1px solid #efeee8;
@@ -156,12 +208,13 @@ body {
 
 .nom-ingredient {
     font-size: 0.95rem;
+    overflow-wrap: anywhere;
 }
 
 
-/* ============================= */
-/* BOUTONS + ET - INGREDIENTS */
-/* ============================= */
+/* ================================= */
+/* BOUTONS + ET - INGRÉDIENTS */
+/* ================================= */
 
 .controle-ingredient {
     display: inline-flex;
@@ -186,6 +239,7 @@ body {
     justify-content: center;
     align-items: center;
 
+    cursor: pointer;
     transition: 0.2s;
 }
 
@@ -194,15 +248,14 @@ body {
 }
 
 
-/* ============================= */
+/* ================================= */
 /* RÉCAPITULATIF DU PRIX */
-/* ============================= */
+/* ================================= */
 
 .resume-courses {
     background-color: #fff3c4;
 
     border-radius: 18px;
-
     padding: 24px;
 
     position: sticky;
@@ -214,9 +267,9 @@ body {
 }
 
 
-/* ============================= */
+/* ================================= */
 /* LISTE VIDE */
-/* ============================= */
+/* ================================= */
 
 .coeur-vide {
     font-size: 3rem;
@@ -224,26 +277,50 @@ body {
 }
 
 
-/* ============================= */
+/* ================================= */
 /* BOUTONS BOOTSTRAP */
-/* ============================= */
+/* ================================= */
 
 .btn-success {
-    background-color: #438b5b;
-    border-color: #438b5b;
+    --bs-btn-bg: #438b5b;
+    --bs-btn-border-color: #438b5b;
+    --bs-btn-hover-bg: #326c46;
+    --bs-btn-hover-border-color: #326c46;
 }
 
-.btn-success:hover {
-    background-color: #326c46;
-    border-color: #326c46;
+.btn-outline-success {
+    --bs-btn-color: #438b5b;
+    --bs-btn-border-color: #438b5b;
+    --bs-btn-hover-bg: #438b5b;
+    --bs-btn-hover-border-color: #438b5b;
 }
 
 
-/* ============================= */
-/* TABLETTES */
-/* ============================= */
+/* ================================= */
+/* RESPONSIVE TABLETTE */
+/* ================================= */
 
-@media (max-width: 991px) {
+@media (max-width: 991.98px) {
+
+    .navbar-myculina .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .navbar-myculina .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navbar-myculina .nav-link {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .navbar-myculina .nav-link i {
+        font-size: 21px;
+    }
 
     .titre-page {
         font-size: 1.8rem;
@@ -257,11 +334,11 @@ body {
 }
 
 
-/* ============================= */
-/* TÉLÉPHONES */
-/* ============================= */
+/* ================================= */
+/* RESPONSIVE TÉLÉPHONE */
+/* ================================= */
 
-@media (max-width: 576px) {
+@media (max-width: 575.98px) {
 
     main.container {
         padding-top: 25px !important;
@@ -285,11 +362,15 @@ body {
 
     .resume-courses {
         padding: 18px;
+        position: static;
     }
 
     .resume-courses button {
         width: 100%;
         font-size: 1rem;
+
+        padding-left: 12px !important;
+        padding-right: 12px !important;
     }
 
     .controle-quantite {
@@ -299,6 +380,30 @@ body {
     .photo-recette {
         height: 180px;
         min-height: 180px;
+    }
+
+    .recette-course:hover {
+        transform: none;
+    }
+
+    #messageVide {
+        padding: 25px !important;
+    }
+
+}
+
+
+/* ================================= */
+/* ACCESSIBILITÉ */
+/* ================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 
 }

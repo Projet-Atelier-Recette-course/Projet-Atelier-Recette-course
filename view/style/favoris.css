@@ -1,3 +1,4 @@
+
 /* ================================= */
 /* PARAMÈTRES GÉNÉRAUX */
 /* ================================= */
@@ -12,6 +13,7 @@ body {
     background-color: #fbf7ee;
     font-family: Arial, sans-serif;
     color: #263126;
+    min-height: 100vh;
 }
 
 
@@ -25,15 +27,37 @@ body {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
+.navbar-myculina .navbar-nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.navbar-myculina .nav-item {
+    text-align: center;
+}
+
 .navbar-myculina .nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
     color: #c5dfce;
     font-size: 16px;
-    padding: 8px 12px;
+    padding: 5px 10px;
+
     transition: 0.3s;
 }
 
 .navbar-myculina .nav-link i {
-    margin-right: 5px;
+    font-size: 25px;
+}
+
+.navbar-myculina .nav-link span {
+    font-size: 16px;
 }
 
 .navbar-myculina .nav-link:hover {
@@ -113,6 +137,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+
     transition: transform 0.4s ease;
 }
 
@@ -225,6 +250,7 @@ body {
     border-radius: 25px;
 
     padding: 10px;
+
     transition: 0.3s;
 }
 
@@ -240,24 +266,18 @@ body {
 /* ================================= */
 
 .btn-success {
-    background-color: #368957;
-    border-color: #368957;
-}
-
-.btn-success:hover {
-    background-color: #286b43;
-    border-color: #286b43;
+    --bs-btn-bg: #368957;
+    --bs-btn-border-color: #368957;
+    --bs-btn-hover-bg: #286b43;
+    --bs-btn-hover-border-color: #286b43;
 }
 
 .btn-outline-success {
-    color: #368957;
-    border-color: #368957;
-}
-
-.btn-outline-success:hover {
-    background-color: #368957;
-    border-color: #368957;
-    color: white;
+    --bs-btn-color: #368957;
+    --bs-btn-border-color: #368957;
+    --bs-btn-hover-bg: #368957;
+    --bs-btn-hover-border-color: #368957;
+    --bs-btn-hover-color: white;
 }
 
 
@@ -279,18 +299,34 @@ body {
 /* RESPONSIVE TABLETTE */
 /* ================================= */
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 991.98px) {
 
     .navbar-myculina .navbar-collapse {
         padding-top: 15px;
     }
 
+    .navbar-myculina .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .navbar-myculina .nav-link {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
         padding: 12px;
+    }
+
+    .navbar-myculina .nav-link i {
+        font-size: 21px;
     }
 
     .titre-page {
         font-size: 28px;
+    }
+
+    .image-container {
+        height: 220px;
     }
 
 }
@@ -300,7 +336,12 @@ body {
 /* RESPONSIVE TÉLÉPHONE */
 /* ================================= */
 
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 575.98px) {
+
+    main.container {
+        padding-top: 25px !important;
+        padding-bottom: 25px !important;
+    }
 
     .titre-page {
         font-size: 24px;
@@ -310,12 +351,36 @@ body {
         height: 210px;
     }
 
+    .card-title {
+        min-height: auto;
+    }
+
     .recette-card:hover {
-        transform: translateY(-4px);
+        transform: none;
     }
 
     #messageVide {
         padding: 25px !important;
+    }
+
+    .coeur-vide {
+        font-size: 50px;
+    }
+
+}
+
+
+/* ================================= */
+/* ACCESSIBILITÉ */
+/* ================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 
 }

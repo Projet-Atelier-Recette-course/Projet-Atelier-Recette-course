@@ -43,11 +43,9 @@ body {
     align-items: center;
     justify-content: center;
     gap: 5px;
-
     color: #c5dfce;
     font-size: 16px;
     padding: 5px 10px;
-
     transition: 0.3s;
 }
 
@@ -69,7 +67,8 @@ body {
     font-weight: bold;
 }
 
-/* Bouton hamburger */
+
+/* MENU HAMBURGER */
 
 .navbar-myculina .navbar-toggler {
     border: 1px solid white;
@@ -166,12 +165,12 @@ body {
 
 
 /* ================================= */
-/* CARTES DES RECETTES */
+/* CARTES DES PLATS */
 /* ================================= */
 
 .recette-card {
     height: 100%;
-    background-color: #ffffff;
+    background-color: white;
     border: 1px solid #dedede;
     border-radius: 18px;
     overflow: hidden;
@@ -182,8 +181,6 @@ body {
                 box-shadow 0.35s ease,
                 border-color 0.35s ease;
 }
-
-/* Effet au survol */
 
 .recette-card:hover {
     transform: translateY(-10px) scale(1.02);
@@ -235,6 +232,10 @@ body {
     font-size: 20px;
     cursor: pointer;
 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     transition: 0.3s;
 }
@@ -253,7 +254,7 @@ body {
 /* ================================= */
 
 .recette-card .card-body {
-    background-color: #ffffff;
+    background-color: white;
     padding: 18px;
 
     display: flex;
@@ -326,7 +327,7 @@ body {
 /* RESPONSIVE TABLETTE */
 /* ================================= */
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 991.98px) {
 
     .navbar-myculina .navbar-collapse {
         padding-top: 15px;
@@ -352,6 +353,10 @@ body {
         font-size: 26px;
     }
 
+    .image-container {
+        height: 220px;
+    }
+
 }
 
 
@@ -359,10 +364,11 @@ body {
 /* RESPONSIVE TÉLÉPHONE */
 /* ================================= */
 
-@media screen and (max-width: 576px) {
+@media screen and (max-width: 575.98px) {
 
     .contenu-principal {
         padding-top: 35px;
+        padding-bottom: 35px;
     }
 
     .titre-section {
@@ -386,8 +392,30 @@ body {
         height: 210px;
     }
 
+    .card-title {
+        min-height: auto;
+    }
+
+    .filtre {
+        font-size: 13px;
+    }
+
     .recette-card:hover {
-        transform: translateY(-4px);
+        transform: none;
+    }
+
+}
+
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 
 }

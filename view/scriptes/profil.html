@@ -1,206 +1,629 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyCulina - Profil</title>
-  <link rel="stylesheet" href="../style/profil.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyCulina - Profil</title>
+
+    <!-- BOOTSTRAP -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS PERSONNEL -->
+
+    <link rel="stylesheet" href="../style/profil.css">
+
 </head>
+
 <body>
 
-  <!-- Barre de navigation verte connectée aux autres pages du projet -->
-  <nav class="navbar-profil">
-    <a href="recette.html" class="nav-lien-profil">Accueil</a>
-    <a href="recette.html" class="nav-lien-profil">Recettes</a>
-    <a href="course.html" class="nav-lien-profil">Course</a>
-    <a href="favoris.html" class="nav-lien-profil">Favoris</a>
-    <a href="profil.html" class="nav-lien-profil actif">Profil</a>
+    <!-- NAVBAR -->
 
-    <!-- Bouton déconnexion (affiché uniquement quand on est connecté) -->
-    <button id="btnDeconnexion" class="btn-deconnexion-profil cache" type="button" onclick="deconnexion()">
-      Déconnexion
-    </button>
-  </nav>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-myculina sticky-top">
 
-  <main class="container">
+        <div class="container-fluid">
 
-    <!-- Connexion / Inscription -->
-    <section id="partieAuth" class="card auth-card">
-      <h2 id="titreAuth">Connexion</h2>
-      <p class="subtitle">Accède à ton espace personnel, ton planning et ton suivi.</p>
+            <!-- MENU HAMBURGER -->
 
-      <div id="formConnexion">
-        <label for="loginEmail">Email</label>
-        <input type="email" id="loginEmail" placeholder="exemple@gmail.com">
+            <button class="navbar-toggler mx-auto" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuNavbar"
+                aria-controls="menuNavbar"
+                aria-expanded="false"
+                aria-label="Ouvrir le menu">
 
-        <label for="loginMdp">Mot de passe</label>
-        <input type="password" id="loginMdp" placeholder="8 caractères minimum">
+                <span class="navbar-toggler-icon"></span>
 
-        <button class="btn-primary" type="button" onclick="connexion()">Se connecter</button>
+            </button>
 
-        <div class="center-link">
-          <button type="button" class="link-btn" onclick="changerFormulaire('inscription')">Créer un compte</button>
-        </div>
-      </div>
 
-      <div id="formInscription" class="cache">
-        <label for="regNom">Nom</label>
-        <input type="text" id="regNom" placeholder="Ton nom">
+            <!-- LIENS NAVBAR -->
 
-        <label for="regEmail">Email</label>
-        <input type="email" id="regEmail" placeholder="exemple@gmail.com">
+            <div class="collapse navbar-collapse" id="menuNavbar">
 
-        <label for="regMdp">Mot de passe (8 caractères min.)</label>
-        <input type="password" id="regMdp" placeholder="Au moins 8 caractères">
+                <ul class="navbar-nav w-100">
 
-        <button class="btn-primary" type="button" onclick="inscription()">S'inscrire</button>
+                    <li class="nav-item flex-fill">
 
-        <div class="center-link">
-          <button type="button" class="link-btn" onclick="changerFormulaire('connexion')">Déjà un compte ? Connexion</button>
-        </div>
-      </div>
+                        <a class="nav-link" href="recette.html">
 
-      <p id="messageAuth" class="message"></p>
-    </section>
+                            <i class="bi bi-house-door"></i>
+                            <span>Accueil</span>
 
-    <!-- Informations de base -->
-    <section id="partieInfosBase" class="card auth-card cache">
-      <h2>Mes informations</h2>
-      <p class="subtitle">Saisis tes informations directement au clavier.</p>
+                        </a>
 
-      <label for="infoNom">Nom</label>
-      <input type="text" id="infoNom" placeholder="Ex : Sarah">
+                    </li>
 
-      <label for="infoAge">Âge</label>
-      <input type="number" id="infoAge" placeholder="Ex : 22">
+                    <li class="nav-item flex-fill">
 
-      <label for="infoTaille">Taille (cm)</label>
-      <input type="number" id="infoTaille" placeholder="Ex : 165">
+                        <a class="nav-link" href="recette.html">
 
-      <label for="infoPoids">Poids (kg)</label>
-      <input type="number" id="infoPoids" placeholder="Ex : 60">
+                            <i class="bi bi-egg-fried"></i>
+                            <span>Plat</span>
 
-      <label for="infoObjectif">Objectif principal</label>
-      <input type="text" id="infoObjectif" placeholder="Ex : Manger plus sain et équilibré">
+                        </a>
 
-      <button class="btn-primary" type="button" onclick="enregistrerInfosBase()">Enregistrer</button>
-      <p id="messageInfos" class="message erreur-texte"></p>
-    </section>
+                    </li>
 
-    <!-- Vue Profil complète -->
-    <section id="partieProfilComplet" class="stack cache">
+                    <li class="nav-item flex-fill">
 
-      <div class="two-cols">
-        <div class="card">
-          <div class="card-head">
-            <h2>Mon profil</h2>
-            <button class="btn-soft" type="button" onclick="modifierInfos()">Modifier</button>
-          </div>
-          <div id="resumeInfos" class="summary-box"></div>
-        </div>
+                        <a class="nav-link" href="details.html">
 
-        <div class="card">
-          <h2>Équilibre healthy</h2>
-          <div class="progress-top">
-            <span>Score de la semaine</span>
-            <strong id="texteHealthy">0%</strong>
-          </div>
-          <div class="progress-track">
-            <div id="barreHealthy" class="progress-fill"></div>
-          </div>
-          <div id="bilanHealthy" class="summary-box top-space"></div>
-        </div>
-      </div>
+                            <i class="bi bi-journal-bookmark"></i>
+                            <span>Recettes</span>
 
-      <!-- Budget -->
-      <div class="card">
-        <div class="card-head">
-          <h2>Budget repas</h2>
-          <span id="statutBudget" class="hint-chip">Calcul automatique</span>
-        </div>
+                        </a>
 
-        <div class="budget-stats">
-          <div class="stat-tile">
-            <span class="stat-label">Total semaine</span>
-            <strong id="totalSemaine" class="stat-value">0,00 €</strong>
-          </div>
-          <div class="stat-tile stat-tile-accent">
-            <span class="stat-label">Estimation mois (×4 sem.)</span>
-            <strong id="totalMois" class="stat-value">0,00 €</strong>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-label">Moyenne / jour</span>
-            <strong id="moyenneJour" class="stat-value">0,00 €</strong>
-          </div>
-        </div>
-      </div>
+                    </li>
 
-      <!-- Organiser ma semaine -->
-      <div class="card">
-        <div class="card-head">
-          <h2>Organiser ma semaine</h2>
-          <span class="hint-chip">Plat prévu, budget (€) et Healthy</span>
+                    <li class="nav-item flex-fill">
+
+                        <a class="nav-link" href="course.html">
+
+                            <i class="bi bi-book"></i>
+                            <span>Course</span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item flex-fill">
+
+                        <a class="nav-link" href="favoris.html">
+
+                            <i class="bi bi-heart"></i>
+                            <span>Favoris</span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item flex-fill">
+
+                        <a class="nav-link active" href="profil.html">
+
+                            <i class="bi bi-person"></i>
+                            <span>Profil</span>
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+
+                <!-- BOUTON DÉCONNEXION -->
+
+                <button id="btnDeconnexion"
+                    class="btn-deconnexion-profil cache"
+                    type="button"
+                    onclick="deconnexion()">
+
+                    Déconnexion
+
+                </button>
+
+            </div>
+
         </div>
 
-        <div id="listeSemaine" class="week-grid"></div>
+    </nav>
 
-        <button class="btn-primary" type="button" onclick="enregistrerSemaine()">Enregistrer la semaine</button>
-        <p id="messageSemaine" class="message"></p>
-      </div>
 
-      <!-- Évaluation -->
-      <div class="card">
-        <h2>Avis sur l'application</h2>
+    <!-- CONTENU PRINCIPAL -->
 
-        <div class="two-cols">
-          <div>
-            <label for="noteApp">Note</label>
-            <select id="noteApp">
-              <option value="">Choisir une note</option>
-              <option value="5">5 / 5 - Excellent</option>
-              <option value="4">4 / 5 - Très bien</option>
-              <option value="3">3 / 5 - Bien</option>
-              <option value="2">2 / 5 - Moyen</option>
-              <option value="1">1 / 5 - À améliorer</option>
-            </select>
-          </div>
-          <div>
-            <label for="avisApp">Commentaire</label>
-            <input type="text" id="avisApp" placeholder="Ex : Très clair et pratique">
-          </div>
-        </div>
+    <main class="container">
 
-        <button class="btn-secondary" type="button" onclick="enregistrerEvaluation()">Envoyer l'avis</button>
-        <p id="messageEval" class="message"></p>
-      </div>
 
-      <!-- Défi du prof : Mes recettes personnelles -->
-      <div class="card">
-        <div class="card-head">
-          <h2>Mes recettes</h2>
-          <span class="hint-chip">Ajout personnel</span>
-        </div>
-        <p class="subtitle">Ajoute ici tes propres recettes facilement (enregistrées sur ton profil).</p>
+        <!-- CONNEXION / INSCRIPTION -->
 
-        <label for="titreRecettePerso">Nom de la recette</label>
-        <input type="text" id="titreRecettePerso" placeholder="Ex : Crêpes rapides du dimanche">
+        <section id="partieAuth" class="card auth-card">
 
-        <label for="ingredientsRecettePerso">Ingrédients</label>
-        <input type="text" id="ingredientsRecettePerso" placeholder="Ex : 250g farine, 3 œufs, 50cl lait">
+            <h2 id="titreAuth">Connexion</h2>
 
-        <label for="etapesRecettePerso">Préparation (optionnel)</label>
-        <input type="text" id="etapesRecettePerso" placeholder="Ex : Mélanger puis cuire à la poêle">
+            <p class="subtitle">
 
-        <button class="btn-primary" type="button" onclick="ajouterRecettePerso()">Ajouter ma recette</button>
-        <p id="messageRecettePerso" class="message"></p>
+                Accède à ton espace personnel, ton planning et ton suivi.
 
-        <div id="listeRecettesPerso" class="top-space"></div>
-      </div>
+            </p>
 
-    </section>
 
-  </main>
+            <!-- FORMULAIRE CONNEXION -->
 
-  <script src="../page/profil.js"></script>
+            <div id="formConnexion">
+
+                <label for="loginEmail">Email</label>
+
+                <input type="email"
+                    id="loginEmail"
+                    placeholder="exemple@gmail.com">
+
+
+                <label for="loginMdp">Mot de passe</label>
+
+                <input type="password"
+                    id="loginMdp"
+                    placeholder="8 caractères minimum">
+
+
+                <button class="btn-primary"
+                    type="button"
+                    onclick="connexion()">
+
+                    Se connecter
+
+                </button>
+
+
+                <div class="center-link">
+
+                    <button type="button"
+                        class="link-btn"
+                        onclick="changerFormulaire('inscription')">
+
+                        Créer un compte
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORMULAIRE INSCRIPTION -->
+
+            <div id="formInscription" class="cache">
+
+                <label for="regNom">Nom</label>
+
+                <input type="text"
+                    id="regNom"
+                    placeholder="Ton nom">
+
+
+                <label for="regEmail">Email</label>
+
+                <input type="email"
+                    id="regEmail"
+                    placeholder="exemple@gmail.com">
+
+
+                <label for="regMdp">
+
+                    Mot de passe (8 caractères min.)
+
+                </label>
+
+                <input type="password"
+                    id="regMdp"
+                    placeholder="Au moins 8 caractères">
+
+
+                <button class="btn-primary"
+                    type="button"
+                    onclick="inscription()">
+
+                    S'inscrire
+
+                </button>
+
+
+                <div class="center-link">
+
+                    <button type="button"
+                        class="link-btn"
+                        onclick="changerFormulaire('connexion')">
+
+                        Déjà un compte ? Connexion
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p id="messageAuth" class="message"></p>
+
+        </section>
+
+
+        <!-- INFORMATIONS DE BASE -->
+
+        <section id="partieInfosBase" class="card auth-card cache">
+
+            <h2>Mes informations</h2>
+
+            <p class="subtitle">
+
+                Saisis tes informations directement au clavier.
+
+            </p>
+
+
+            <label for="infoNom">Nom</label>
+
+            <input type="text"
+                id="infoNom"
+                placeholder="Ex : Sarah">
+
+
+            <label for="infoAge">Âge</label>
+
+            <input type="number"
+                id="infoAge"
+                placeholder="Ex : 22">
+
+
+            <label for="infoTaille">Taille (cm)</label>
+
+            <input type="number"
+                id="infoTaille"
+                placeholder="Ex : 165">
+
+
+            <label for="infoPoids">Poids (kg)</label>
+
+            <input type="number"
+                id="infoPoids"
+                placeholder="Ex : 60">
+
+
+            <label for="infoObjectif">Objectif principal</label>
+
+            <input type="text"
+                id="infoObjectif"
+                placeholder="Ex : Manger plus sain et équilibré">
+
+
+            <button class="btn-primary"
+                type="button"
+                onclick="enregistrerInfosBase()">
+
+                Enregistrer
+
+            </button>
+
+            <p id="messageInfos" class="message erreur-texte"></p>
+
+        </section>
+
+
+        <!-- VUE PROFIL COMPLÈTE -->
+
+        <section id="partieProfilComplet" class="stack cache">
+
+            <div class="two-cols">
+
+
+                <!-- MON PROFIL -->
+
+                <div class="card">
+
+                    <div class="card-head">
+
+                        <h2>Mon profil</h2>
+
+                        <button class="btn-soft"
+                            type="button"
+                            onclick="modifierInfos()">
+
+                            Modifier
+
+                        </button>
+
+                    </div>
+
+                    <div id="resumeInfos" class="summary-box"></div>
+
+                </div>
+
+
+                <!-- ÉQUILIBRE HEALTHY -->
+
+                <div class="card">
+
+                    <h2>Équilibre healthy</h2>
+
+                    <div class="progress-top">
+
+                        <span>Score de la semaine</span>
+
+                        <strong id="texteHealthy">0%</strong>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div id="barreHealthy" class="progress-fill"></div>
+
+                    </div>
+
+                    <div id="bilanHealthy"
+                        class="summary-box top-space"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUDGET -->
+
+            <div class="card">
+
+                <div class="card-head">
+
+                    <h2>Budget repas</h2>
+
+                    <span id="statutBudget" class="hint-chip">
+
+                        Calcul automatique
+
+                    </span>
+
+                </div>
+
+
+                <div class="budget-stats">
+
+                    <div class="stat-tile">
+
+                        <span class="stat-label">
+
+                            Total semaine
+
+                        </span>
+
+                        <strong id="totalSemaine" class="stat-value">
+
+                            0,00 €
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-tile stat-tile-accent">
+
+                        <span class="stat-label">
+
+                            Estimation mois (×4 sem.)
+
+                        </span>
+
+                        <strong id="totalMois" class="stat-value">
+
+                            0,00 €
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="stat-tile">
+
+                        <span class="stat-label">
+
+                            Moyenne / jour
+
+                        </span>
+
+                        <strong id="moyenneJour" class="stat-value">
+
+                            0,00 €
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORGANISER MA SEMAINE -->
+
+            <div class="card">
+
+                <div class="card-head">
+
+                    <h2>Organiser ma semaine</h2>
+
+                    <span class="hint-chip">
+
+                        Plat prévu, budget (€) et Healthy
+
+                    </span>
+
+                </div>
+
+                <div id="listeSemaine" class="week-grid"></div>
+
+
+                <button class="btn-primary"
+                    type="button"
+                    onclick="enregistrerSemaine()">
+
+                    Enregistrer la semaine
+
+                </button>
+
+                <p id="messageSemaine" class="message"></p>
+
+            </div>
+
+
+            <!-- ÉVALUATION -->
+
+            <div class="card">
+
+                <h2>Avis sur l'application</h2>
+
+                <div class="two-cols">
+
+                    <div>
+
+                        <label for="noteApp">Note</label>
+
+                        <select id="noteApp">
+
+                            <option value="">Choisir une note</option>
+
+                            <option value="5">5 / 5 - Excellent</option>
+
+                            <option value="4">4 / 5 - Très bien</option>
+
+                            <option value="3">3 / 5 - Bien</option>
+
+                            <option value="2">2 / 5 - Moyen</option>
+
+                            <option value="1">1 / 5 - À améliorer</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="avisApp">Commentaire</label>
+
+                        <input type="text"
+                            id="avisApp"
+                            placeholder="Ex : Très clair et pratique">
+
+                    </div>
+
+                </div>
+
+
+                <button class="btn-secondary"
+                    type="button"
+                    onclick="enregistrerEvaluation()">
+
+                    Envoyer l'avis
+
+                </button>
+
+                <p id="messageEval" class="message"></p>
+
+            </div>
+
+
+            <!-- MES RECETTES PERSONNELLES -->
+
+            <div class="card">
+
+                <div class="card-head">
+
+                    <h2>Mes recettes</h2>
+
+                    <span class="hint-chip">
+
+                        Ajout personnel
+
+                    </span>
+
+                </div>
+
+                <p class="subtitle">
+
+                    Ajoute ici tes propres recettes facilement
+                    (enregistrées sur ton profil).
+
+                </p>
+
+
+                <label for="titreRecettePerso">
+
+                    Nom de la recette
+
+                </label>
+
+                <input type="text"
+                    id="titreRecettePerso"
+                    placeholder="Ex : Crêpes rapides du dimanche">
+
+
+                <label for="ingredientsRecettePerso">
+
+                    Ingrédients
+
+                </label>
+
+                <input type="text"
+                    id="ingredientsRecettePerso"
+                    placeholder="Ex : 250g farine, 3 œufs, 50cl lait">
+
+
+                <label for="etapesRecettePerso">
+
+                    Préparation (optionnel)
+
+                </label>
+
+                <input type="text"
+                    id="etapesRecettePerso"
+                    placeholder="Ex : Mélanger puis cuire à la poêle">
+
+
+                <button class="btn-primary"
+                    type="button"
+                    onclick="ajouterRecettePerso()">
+
+                    Ajouter ma recette
+
+                </button>
+
+                <p id="messageRecettePerso" class="message"></p>
+
+                <div id="listeRecettesPerso" class="top-space"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- JAVASCRIPT PERSONNEL -->
+
+    <script src="../page/profil.js"></script>
+
 </body>
+
 </html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -26,24 +27,15 @@
 
 <body>
 
-    
+    <!-- NAVBAR -->
 
     <nav class="navbar navbar-expand-lg navbar-dark navbar-myculina sticky-top">
 
-        <div class="container">
+        <div class="container-fluid">
 
-            
+            <!-- MENU HAMBURGER -->
 
-            <a class="navbar-brand fw-bold fs-3" href="index.html">
-
-                <i class="bi bi-egg-fried"></i> MyCulina
-
-            </a>
-
-
-            <!-- MENU MOBILE -->
-
-            <button class="navbar-toggler" type="button"
+            <button class="navbar-toggler mx-auto" type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#menuNavbar"
                 aria-controls="menuNavbar"
@@ -59,44 +51,70 @@
 
             <div class="collapse navbar-collapse" id="menuNavbar">
 
-                <ul class="navbar-nav ms-auto gap-lg-3 text-center">
+                <ul class="navbar-nav w-100">
 
-                    <li class="nav-item">
-
-                        <a class="nav-link" href="index.html">
-                            Accueil
-                        </a>
-
-                    </li>
-
-                    <li class="nav-item">
+                    <li class="nav-item flex-fill">
 
                         <a class="nav-link" href="recette.html">
-                            Recettes
+
+                            <i class="bi bi-house-door"></i>
+                            <span>Accueil</span>
+
                         </a>
 
                     </li>
 
-                    <li class="nav-item">
+                    <li class="nav-item flex-fill">
+
+                        <a class="nav-link" href="recette.html">
+
+                            <i class="bi bi-egg-fried"></i>
+                            <span>Plat</span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item flex-fill">
+
+                        <a class="nav-link" href="details.html">
+
+                            <i class="bi bi-journal-bookmark"></i>
+                            <span>Recettes</span>
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item flex-fill">
 
                         <a class="nav-link active" href="course.html">
-                            Course
+
+                            <i class="bi bi-book"></i>
+                            <span>Course</span>
+
                         </a>
 
                     </li>
 
-                    <li class="nav-item">
+                    <li class="nav-item flex-fill">
 
-                        <a class="nav-link" href="#">
-                            Favoris
+                        <a class="nav-link" href="favoris.html">
+
+                            <i class="bi bi-heart"></i>
+                            <span>Favoris</span>
+
                         </a>
 
                     </li>
 
-                    <li class="nav-item">
+                    <li class="nav-item flex-fill">
 
                         <a class="nav-link" href="profil.html">
-                            Profil
+
+                            <i class="bi bi-person"></i>
+                            <span>Profil</span>
+
                         </a>
 
                     </li>
@@ -110,13 +128,15 @@
     </nav>
 
 
-   
+    <!-- CONTENU PRINCIPAL -->
 
     <main class="container py-5">
 
-      
 
-        <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <!-- TITRE DE LA PAGE -->
+
+        <section class="d-flex flex-wrap justify-content-between
+            align-items-center gap-3 mb-4">
 
             <div>
 
@@ -135,6 +155,8 @@
             </div>
 
 
+            <!-- AJOUTER UNE RECETTE -->
+
             <a href="recette.html"
                 class="btn btn-outline-success rounded-pill px-4">
 
@@ -147,7 +169,7 @@
         </section>
 
 
-        
+        <!-- MESSAGE SI LA LISTE EST VIDE -->
 
         <section id="messageVide"
             class="text-center bg-white rounded-4 shadow-sm p-5 d-none">
@@ -169,26 +191,29 @@
             <a href="recette.html"
                 class="btn btn-success rounded-pill px-4">
 
-                Découvrir les recettes
+                Découvrir les plats
 
             </a>
 
         </section>
 
 
-        
+        <!-- LISTE DE COURSES -->
 
         <section id="listeCourses" class="row g-4">
+
+            <!-- Cartes créées automatiquement en JavaScript -->
 
         </section>
 
 
-       
+        <!-- RÉSUMÉ DES COURSES -->
 
         <section id="resumeCourses"
             class="resume-courses mt-4 d-none">
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-3">
 
                 <div>
 
@@ -213,9 +238,10 @@
                 </div>
 
 
-                
+                <!-- COMMENCER À CUISINER -->
 
-                <button class="btn btn-success btn-lg rounded-pill px-5"
+                <button type="button"
+                    class="btn btn-success btn-lg rounded-pill px-5"
                     id="commencerCuisine">
 
                     <i class="bi bi-play-fill"></i>
@@ -231,12 +257,12 @@
     </main>
 
 
-   
+    <!-- BOOTSTRAP JAVASCRIPT -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    
+    <!-- JAVASCRIPT PERSONNEL -->
 
     <script src="../page/course.js"></script>
 

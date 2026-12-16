@@ -1,30 +1,51 @@
 
 // =============================
-// FAVORIS
+// RÉCUPÉRER LES FAVORIS
 // =============================
 
-// RÉCUPÉRER LES FAVORIS
-
 let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
+
+favoris = favoris.map(String);
 
 const boutonsFavoris = document.querySelectorAll(".favori-btn");
 
 
-// AFFICHER ET GÉRER LES FAVORIS
+// =============================
+// GESTION DES FAVORIS
+// =============================
 
-boutonsFavoris.forEach((bouton, index) => {
+boutonsFavoris.forEach(bouton => {
 
-    // ID DE LA RECETTE (1 À 4)
+    const carte = bouton.closest(".recette-item");
 
-    const id = String(index + 1);
+    const id = carte.dataset.id;
 
-    // AFFICHER LE FAVORI SI DÉJÀ ENREGISTRÉ
 
-    if (favoris.includes(id)) {
+    // AFFICHER LE FAVORI
 
-        bouton.classList.add("selectionne");
+    function afficherFavori() {
 
-        bouton.innerHTML = '<i class="bi bi-heart-fill"></i>';
+        if (favoris.includes(id)) {
+
+            bouton.classList.add("selectionne");
+
+            bouton.innerHTML = '<i class="bi bi-heart-fill"></i>';
+
+            bouton.setAttribute("aria-pressed", "true");
+
+            bouton.setAttribute("aria-label", "Retirer des favoris");
+
+        } else {
+
+            bouton.classList.remove("selectionne");
+
+            bouton.innerHTML = '<i class="bi bi-heart"></i>';
+
+            bouton.setAttribute("aria-pressed", "false");
+
+            bouton.setAttribute("aria-label", "Ajouter aux favoris");
+
+        }
 
     }
 
@@ -33,27 +54,49 @@ boutonsFavoris.forEach((bouton, index) => {
 
     bouton.addEventListener("click", function () {
 
+        favoris = JSON.parse(localStorage.getItem("favoris")) || [];
+
+        favoris = favoris.map(String);
+
         if (favoris.includes(id)) {
 
             favoris = favoris.filter(favori => favori !== id);
-
-            bouton.classList.remove("selectionne");
-
-            bouton.innerHTML = '<i class="bi bi-heart"></i>';
 
         } else {
 
             favoris.push(id);
 
-            bouton.classList.add("selectionne");
-
-            bouton.innerHTML = '<i class="bi bi-heart-fill"></i>';
-
         }
+
 
         // SAUVEGARDER
 
         localStorage.setItem("favoris", JSON.stringify(favoris));
+
+        afficherFavori();
+
+    });
+
+    afficherFavori();
+
+});
+
+
+// =============================
+// MÉMORISER LE DERNIER PLAT
+// =============================
+
+const boutonsRecettes = document.querySelectorAll(".btn-recette");
+
+boutonsRecettes.forEach(bouton => {
+
+    bouton.addEventListener("click", function () {
+
+        const carte = bouton.closest(".recette-item");
+
+        const id = carte.dataset.id;
+
+        localStorage.setItem("derniereRecette", id);
 
     });
 
@@ -67,6 +110,8 @@ boutonsFavoris.forEach((bouton, index) => {
 const filtres = document.querySelectorAll(".filtre");
 
 const recettesAffichees = document.querySelectorAll(".recette-item");
+
+const aucunPlat = document.getElementById("aucunPlat");
 
 
 filtres.forEach(filtre => {
@@ -82,6 +127,8 @@ filtres.forEach(filtre => {
         this.classList.add("actif");
 
         const type = this.dataset.filtre;
+
+        let nombrePlats = 0;
 
 
         recettesAffichees.forEach(recette => {
@@ -126,9 +173,31 @@ filtres.forEach(filtre => {
             }
 
 
+            // AFFICHER OU MASQUER LE PLAT
+
             recette.style.display = afficher ? "" : "none";
 
+
+            if (afficher) {
+
+                nombrePlats++;
+
+            }
+
         });
+
+
+        // MESSAGE SI AUCUN PLAT
+
+        if (nombrePlats === 0) {
+
+            aucunPlat.classList.remove("d-none");
+
+        } else {
+
+            aucunPlat.classList.add("d-none");
+
+        }
 
     });
 
