@@ -2,32 +2,76 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quiz MyCulina — Étape 1/5</title>
-  <link rel="stylesheet" href="../style/quiz.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyCulina - Profil</title>
+  <link rel="stylesheet" href="../style/profil.css">
 </head>
 <body>
-  <main class="quiz-container">
-    <header class="quiz-header">
-      <p class="quiz-brand">MyCulina</p>
-      <h1 class="quiz-title">le nombre de personnes ?</h1>
-      <p class="quiz-description">Indique le nombre de personnes pour adapter les quantités des recettes.</p>
-    </header>
-    <p class="quiz-step-label">Étape 1 sur 5</p>
-    <div class="quiz-progress" aria-label="Progression du quiz">
-      <span class="quiz-progress-step active"></span><span class="quiz-progress-step "></span><span class="quiz-progress-step "></span><span class="quiz-progress-step "></span><span class="quiz-progress-step "></span>
+
+  <nav class="navbar">
+    <a href="index.html">Présentation</a>
+    <a href="accueil.html">Accueil</a>
+    <a href="recette.html">Recettes</a>
+    <a href="planning.html">Planning</a>
+    <a href="course.html">Course</a>
+    <a href="favoris.html">Favoris</a>
+    <a href="profil.html" class="actif">Profil</a>
+  </nav>
+
+  <header class="banniere-profil">
+    <div class="banniere-profil-texte">
+      <h1>Mon Profil</h1>
+      <p>Tes infos personnelles, tes recettes à toi et tes paramètres.</p>
     </div>
-    <form class="quiz-form" data-step="1">
-      <h2 class="quiz-question">le nombre de personnes ?</h2>
-      <div class="quiz-options"><label class="quiz-option"><input type="radio" name="personnes" value="1" required><span>1 personne</span></label><label class="quiz-option"><input type="radio" name="personnes" value="2"><span>2 personnes</span></label><label class="quiz-option"><input type="radio" name="personnes" value="3"><span>3 personnes</span></label><label class="quiz-option"><input type="radio" name="personnes" value="4"><span>4 personnes</span></label><label class="quiz-option"><input type="radio" name="personnes" value="5"><span>5 personnes</span></label><label class="quiz-option"><input type="radio" name="personnes" value="6"><span>6 personnes ou plus</span></label></div>
-      <p class="quiz-error" role="alert" hidden></p>
-      <nav class="quiz-navigation">
-        <a class="quiz-button quiz-button-secondary" href="page_recette.html">Passer le quiz</a>
-        <button class="quiz-button" type="submit">Suivant</button>
-      </nav>
-    </form>
-    <footer class="quiz-footer">Vos réponses servent à personnaliser votre préparation de courses.</footer>
+  </header>
+
+  <main class="conteneur">
+
+    <!-- 1. Infos personnelles -->
+    <section class="carte">
+      <h2>Infos personnelles</h2>
+      <div class="grille-2">
+        <div>
+          <label for="prenomProfil">Prénom</label>
+          <input type="text" id="prenomProfil" placeholder="Ex : Sarah">
+        </div>
+        <div>
+          <label for="villeProfil">Ville / Campus</label>
+          <input type="text" id="villeProfil" placeholder="Ex : Paris">
+        </div>
+      </div>
+      <button type="button" class="btn-vert" onclick="sauvegarderInfos()">Enregistrer mes infos</button>
+      <p id="msgInfos" class="message"></p>
+    </section>
+
+    <!-- 2. Mes recettes -->
+    <section class="carte">
+      <h2>Mes recettes</h2>
+      <div class="ligne-ajout">
+        <input type="text" id="nomRecette" placeholder="Nom de ta recette (ex : Pâtes citron)">
+        <input type="text" id="dureeRecette" placeholder="Temps (ex : 15 min)">
+        <button type="button" class="btn-vert" onclick="ajouterRecette()">Ajouter</button>
+      </div>
+      <ul id="listeRecettes" class="liste-recettes"></ul>
+    </section>
+
+    <!-- 3. Paramètres de compte -->
+    <section class="carte">
+      <h2>Paramètres</h2>
+      <label class="case-param">
+        <input type="checkbox" id="paramRappel">
+        <span>Activer les rappels de repas</span>
+      </label>
+      <label class="case-param">
+        <input type="checkbox" id="paramConseils">
+        <span>Afficher des astuces cuisine rapides</span>
+      </label>
+      <button type="button" class="btn-vert" onclick="sauvegarderParametres()">Sauvegarder les paramètres</button>
+      <p id="msgParam" class="message"></p>
+    </section>
+
   </main>
-  <script src="../page/quizz.js"></script>
+
+  <script src="../page/profil.js"></script>
 </body>
 </html>

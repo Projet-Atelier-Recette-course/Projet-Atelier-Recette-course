@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-image: linear-gradient(rgba(16, 38, 25, 0.58), rgba(16, 38, 25, 0.58)),
+                    url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1400");
+  background-size: cover;
+  background-position: center;
+  color: #222222;
+}
+
+.navbar {
+  background-color: #328957;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.navbar a:hover,
+.navbar a.actif {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.page-centre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.carte-compte {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 430px;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+h1 {
+  font-size: 28px;
+  color: #1c2b22;
+  margin-bottom: 6px;
+}
+
+.sous-titre {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 20px;
+}
+
+.boutons-choix {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.btn-onglet {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #328957;
+  background-color: #ffffff;
+  color: #328957;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-onglet.actif {
+  background-color: #328957;
+  color: #ffffff;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 12px;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.btn-principal,
+.btn-secondaire,
+.btn-rouge {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.btn-principal {
+  background-color: #328957;
+  color: #ffffff;
+  margin-top: 18px;
+}
+
+.btn-principal:hover {
+  background-color: #256b43;
+}
+
+.btn-secondaire {
+  background-color: #edf6f0;
+  color: #328957;
+}
+
+.btn-rouge {
+  background-color: #d9534f;
+  color: #ffffff;
+}
+
+.bloc-connecte {
+  background-color: #f4faf6;
+  border: 1px solid #cde4d6;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.texte-statut {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.message {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #328957;
+}

@@ -1,615 +1,181 @@
-
-/* ========================================= */
-/* PARAMÈTRES GÉNÉRAUX */
-/* ========================================= */
-
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #fbf7ee;
-    color: #1e293b;
-    padding-bottom: 40px;
-    min-height: 100vh;
+  background-color: #f3f7f4;
+  color: #222222;
 }
 
-
-/* ========================================= */
-/* CLASSE POUR CACHER UN BLOC */
-/* ========================================= */
-
-.cache {
-    display: none !important;
+.navbar {
+  background-color: #328957;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-
-/* ========================================= */
-/* NAVBAR MYCULINA */
-/* ========================================= */
-
-.navbar-myculina {
-    background-color: #328957;
-    padding: 8px 0;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 6px;
 }
 
-.navbar-myculina .navbar-nav {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
+.navbar a:hover,
+.navbar a.actif {
+  background-color: rgba(255, 255, 255, 0.22);
 }
 
-.navbar-myculina .nav-item {
-    text-align: center;
+.banniere-profil {
+  height: 190px;
+  background-image: linear-gradient(rgba(22, 52, 34, 0.65), rgba(22, 52, 34, 0.65)),
+                    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  padding: 20px;
 }
 
-.navbar-myculina .nav-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-
-    color: #c5dfce;
-    font-size: 16px;
-    padding: 5px 10px;
-
-    transition: 0.3s;
+.banniere-profil h1 {
+  font-size: 32px;
+  margin-bottom: 6px;
 }
 
-.navbar-myculina .nav-link i {
-    font-size: 25px;
+.conteneur {
+  max-width: 820px;
+  margin: -25px auto 40px auto;
+  padding: 0 20px;
 }
 
-.navbar-myculina .nav-link span {
-    font-size: 16px;
+.carte {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.07);
+  margin-bottom: 20px;
 }
 
-.navbar-myculina .nav-link:hover {
-    color: white;
-    transform: translateY(-2px);
+.carte h2 {
+  color: #328957;
+  font-size: 20px;
+  margin-bottom: 14px;
 }
 
-.navbar-myculina .nav-link.active {
-    color: white;
-    font-weight: bold;
+.grille-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 
-
-/* ========================================= */
-/* MENU HAMBURGER */
-/* ========================================= */
-
-.navbar-myculina .navbar-toggler {
-    width: auto;
-    border: 1px solid white;
-    background-color: transparent;
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: 5px;
 }
 
-.navbar-myculina .navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
 }
 
-
-/* ========================================= */
-/* BOUTON DÉCONNEXION */
-/* ========================================= */
-
-.btn-deconnexion-profil {
-    width: auto;
-    margin: 0 10px;
-
-    background-color: #ffffff;
-    color: #dc2626;
-
-    border: none;
-    border-radius: 8px;
-
-    padding: 8px 14px;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    white-space: nowrap;
-    cursor: pointer;
-
-    transition: 0.3s;
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #328957;
 }
 
-.btn-deconnexion-profil:hover {
-    background-color: #fee2e2;
+.btn-vert {
+  background-color: #328957;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 14px;
 }
 
-
-/* ========================================= */
-/* CONTENEUR ET CARTES */
-/* ========================================= */
-
-main.container {
-    max-width: 900px;
-    margin: 24px auto;
-    padding: 0 16px;
+.btn-vert:hover {
+  background-color: #256b43;
 }
 
-.auth-card {
-    max-width: 460px;
-    width: 100%;
-    margin: 0 auto;
+.liste-recettes {
+  display: grid;
+  gap: 14px;
 }
 
-.stack {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+.carte-recette-perso {
+  background-color: #f7fbf8;
+  border-left: 5px solid #328957;
+  border-top: 1px solid #e1ece5;
+  border-right: 1px solid #e1ece5;
+  border-bottom: 1px solid #e1ece5;
+  padding: 14px 16px;
+  border-radius: 10px;
 }
 
-.card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 20px;
-
-    min-width: 0;
-
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+.entete-recette {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
-.card h2 {
-    font-size: 24px;
-    font-weight: bold;
+.badge-temps {
+  background-color: #e6f3ec;
+  color: #256b43;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
 }
 
-.card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-
-    gap: 10px;
-    margin-bottom: 12px;
+.etapes-texte {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.5;
+  white-space: pre-line;
+  margin-bottom: 10px;
 }
 
-.subtitle {
-    color: #64748b;
-    margin: 6px 0 16px;
-    font-size: 14px;
+.btn-suppr {
+  background-color: #d9534f;
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
 }
-
-
-/* ========================================= */
-/* FORMULAIRES */
-/* ========================================= */
-
-main label {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
-    margin: 10px 0 5px;
-}
-
-main input,
-main select {
-    width: 100%;
-    min-width: 0;
-
-    padding: 10px 12px;
-
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-
-    font-size: 14px;
-}
-
-main input:focus,
-main select:focus {
-    outline: none;
-    border-color: #328957;
-
-    box-shadow: 0 0 0 3px rgba(50, 137, 87, 0.12);
-}
-
-
-/* ========================================= */
-/* BOUTONS */
-/* ========================================= */
-
-main .btn-primary,
-main .btn-secondary,
-main .btn-soft {
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    transition: 0.3s;
-}
-
-main .btn-primary {
-    width: 100%;
-    margin-top: 16px;
-    padding: 11px 16px;
-
-    background: #328957;
-    color: #ffffff;
-}
-
-main .btn-primary:hover {
-    background: #286b43;
-}
-
-main .btn-secondary {
-    margin-top: 14px;
-    padding: 10px 16px;
-
-    background: #0f172a;
-    color: #ffffff;
-}
-
-main .btn-secondary:hover {
-    background: #334155;
-}
-
-main .btn-soft {
-    padding: 7px 12px;
-
-    background: #f1f5f9;
-    color: #1e293b;
-}
-
-main .btn-soft:hover {
-    background: #e2e8f0;
-}
-
-
-/* ========================================= */
-/* LIENS CONNEXION ET INSCRIPTION */
-/* ========================================= */
-
-.link-btn {
-    background: none;
-    border: none;
-
-    color: #328957;
-    text-decoration: underline;
-
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.center-link {
-    text-align: center;
-    margin-top: 14px;
-}
-
-
-/* ========================================= */
-/* MESSAGES */
-/* ========================================= */
 
 .message {
-    margin-top: 10px;
-    font-size: 14px;
-    color: #328957;
+  margin-top: 10px;
+  color: #328957;
+  font-weight: bold;
+  font-size: 14px;
 }
 
-.erreur-texte {
-    color: #dc2626;
-}
-
-
-/* ========================================= */
-/* GRILLES ET INFORMATIONS */
-/* ========================================= */
-
-.two-cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-}
-
-.two-cols > * {
-    min-width: 0;
-}
-
-.summary-box {
-    background: #f8fafc;
-    border-radius: 10px;
-    padding: 12px;
-
-    line-height: 1.6;
-    font-size: 14px;
-
-    overflow-wrap: anywhere;
-}
-
-.top-space {
-    margin-top: 12px;
-}
-
-
-/* ========================================= */
-/* ÉQUILIBRE HEALTHY */
-/* ========================================= */
-
-.progress-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-
-    margin: 12px 0 8px;
-
-    font-size: 14px;
-}
-
-.progress-track {
-    width: 100%;
-    height: 12px;
-
-    background: #e2e8f0;
-    border-radius: 999px;
-
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 0%;
-
-    background: #328957;
-
-    transition: width 0.25s ease;
-}
-
-
-/* ========================================= */
-/* INDICATIONS */
-/* ========================================= */
-
-.hint-chip {
-    background: #f1f5f9;
-    color: #475569;
-
-    font-size: 12px;
-    padding: 4px 10px;
-
-    border-radius: 999px;
-}
-
-
-/* ========================================= */
-/* BUDGET */
-/* ========================================= */
-
-.budget-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-}
-
-.stat-tile {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-
-    padding: 14px;
-}
-
-.stat-tile-accent {
-    background: #f0fdf4;
-    border-color: #bbf7d0;
-}
-
-.stat-label {
-    display: block;
-
-    font-size: 12px;
-    color: #64748b;
-
-    margin-bottom: 6px;
-}
-
-.stat-value {
-    font-size: 20px;
-}
-
-
-/* ========================================= */
-/* PLANNING DE LA SEMAINE */
-/* ========================================= */
-
-.week-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
-}
-
-.day-box {
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-
-    padding: 12px;
-    background: #fafafa;
-
-    min-width: 0;
-}
-
-.day-title {
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.day-row-budget {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 8px;
-    margin-top: 8px;
-
-    font-size: 13px;
-}
-
-.day-row-budget input {
-    width: 90px;
-}
-
-.healthy-check {
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
-    margin-top: 10px;
-
-    font-weight: normal;
-    cursor: pointer;
-}
-
-.healthy-check input {
-    width: auto;
-}
-
-
-/* ========================================= */
-/* RECETTES PERSONNELLES */
-/* ========================================= */
-
-#listeRecettesPerso {
-    overflow-wrap: anywhere;
-}
-
-#listeRecettesPerso .card {
-    margin-top: 12px;
-}
-
-
-/* ========================================= */
-/* RESPONSIVE TABLETTE */
-/* ========================================= */
-
-@media (max-width: 991.98px) {
-
-    .navbar-myculina .navbar-collapse {
-        padding-top: 15px;
-    }
-
-    .navbar-myculina .navbar-nav {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .navbar-myculina .nav-link {
-        flex-direction: row;
-        justify-content: center;
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .navbar-myculina .nav-link i {
-        font-size: 21px;
-    }
-
-    .btn-deconnexion-profil {
-        display: block;
-        margin: 15px auto 5px;
-    }
-
-    main.container {
-        max-width: 95%;
-    }
-
-}
-
-
-/* ========================================= */
-/* RESPONSIVE TÉLÉPHONE */
-/* ========================================= */
-
-@media (max-width: 575.98px) {
-
-    body {
-        padding-bottom: 20px;
-    }
-
-    main.container {
-        width: 100%;
-        max-width: 100%;
-
-        margin: 20px auto;
-        padding: 0 12px;
-    }
-
-    .auth-card {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .card {
-        padding: 16px;
-    }
-
-    .card h2 {
-        font-size: 21px;
-    }
-
-    .card-head {
-        flex-wrap: wrap;
-    }
-
-    .two-cols {
-        grid-template-columns: 1fr;
-    }
-
-    .budget-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .week-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .stat-value {
-        font-size: 18px;
-    }
-
-    .hint-chip {
-        font-size: 11px;
-    }
-
-    main input,
-    main select {
-        font-size: 16px;
-    }
-
-    main .btn-primary,
-    main .btn-secondary {
-        width: 100%;
-    }
-
-    .day-row-budget input {
-        width: 80px;
-    }
-
-}
-
-
-/* ========================================= */
-/* ACCESSIBILITÉ */
-/* ========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-
+@media (max-width: 650px) {
+  .grille-2 {
+    grid-template-columns: 1fr;
+  }
 }

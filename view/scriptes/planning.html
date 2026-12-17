@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyCulina - Planning</title>
+  <link rel="stylesheet" href="../style/planning.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="accueil.html">Accueil</a>
+    <a href="recette.html">Recettes</a>
+    <a href="course.html">Course</a>
+    <a href="favoris.html">Favoris</a>
+    <a href="profil.html">Profil</a>
+    <a href="planning.html" class="actif">Planning</a>
+  </nav>
+
+  <!-- Bannière avec photo + cercle qui tourne -->
+  <header class="banniere">
+    <div class="cercle-qui-tourne"></div>
+    <div class="banniere-contenu">
+      <span class="badge">Mon Planning</span>
+      <h1>Repas, Budget & Équilibre</h1>
+      <p>Organise ta semaine, ton budget, ton eau et ta petite to-do list.</p>
+    </div>
+  </header>
+
+  <main class="conteneur">
+
+    <!-- Haut : Budget + Cercle Healthy + Photo -->
+    <section class="grille-haut">
+      <div class="carte carte-budget">
+        <p class="label">Budget de la semaine</p>
+        <h2 id="budgetSemaine">0.00 €</h2>
+        <p class="petit">Estimation mois (×4) : <strong id="budgetMois">0.00 €</strong></p>
+      </div>
+
+      <div class="carte carte-healthy">
+        <div id="cercleHealthy" class="cercle-pourcentage">
+          <span id="scoreHealthy">0%</span>
+        </div>
+        <div>
+          <p class="label">Repas Healthy</p>
+          <p class="petit" id="messageHealthy">Coche tes repas healthy sur la semaine.</p>
+        </div>
+      </div>
+
+      <div class="carte carte-photo">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700" alt="Assiette healthy">
+        <div class="voile-photo">
+          <strong>Semaine organisée</strong>
+          <p>Des repas simples, un budget maîtrisé et de l'eau toute la journée.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Milieu : Repas & budget de la semaine -->
+    <section class="carte carte-semaine">
+      <div class="entete-carte">
+        <h2>Repas & budget de la semaine</h2>
+        <button type="button" class="btn-vert" onclick="enregistrerPlanning()">Enregistrer</button>
+      </div>
+      <p id="msgPlanning" class="message"></p>
+      <div id="grilleJours" class="grille-jours"></div>
+    </section>
+
+    <!-- Bas : Suivi de l'eau à gauche + Petite To-Do list à droite -->
+    <section class="grille-bas">
+      <div class="carte carte-eau">
+        <h2>Suivi de l'eau</h2>
+
+        <label for="poidsUtilisateur">Ton poids (kg)</label>
+        <input type="number" id="poidsUtilisateur" value="60" min="30" max="200" onchange="calculerObjectifEau()">
+
+        <div class="boite-eau">
+          <p class="info-eau">
+            Objectif : <strong id="litresConseilles">2.0 L</strong> (<strong id="verresConseilles">8</strong> verres)
+          </p>
+          <p class="compteur-verres">
+            Verres bus : <strong id="verresBus">0</strong>
+          </p>
+        </div>
+
+        <div class="boutons-eau">
+          <button type="button" class="btn-vert" onclick="ajouterVerre()">+ 1 verre bu</button>
+          <button type="button" class="btn-marron" onclick="reinitialiserVerres()">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div class="carte carte-todo">
+        <h2>Petite To-Do list</h2>
+
+        <div class="ajout-todo">
+          <input type="text" id="champTache" placeholder="Ex : 25 min sport ou courses">
+          <button type="button" class="btn-orange" onclick="ajouterTache()">Ajouter</button>
+        </div>
+
+        <ul id="listeTaches" class="liste-taches"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../page/planning.js"></script>
+</body>
+</html>
