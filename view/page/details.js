@@ -1,7 +1,6 @@
-
-// =============================
+// =================================
 // TOUTES LES RECETTES
-// =============================
+// =================================
 
 const recettes = {
 
@@ -159,16 +158,25 @@ const recettes = {
 };
 
 
-// =============================
+// =================================
+// CLÉS LOCALSTORAGE
+// =================================
+
+const CLE_FAVORIS = "myculinaFavoris";
+
+const CLE_COURSES = "myCulinaCourses";
+
+
+// =================================
 // RÉCUPÉRER L'ID DEPUIS L'URL
-// =============================
+// =================================
 
 const parametres = new URLSearchParams(window.location.search);
 
 let id = parametres.get("id");
 
 
-// SI AUCUN ID N'EST PRÉSENT DANS L'URL
+// SI AUCUN ID N'EST PRÉSENT
 
 if (!id) {
 
@@ -182,30 +190,53 @@ if (!id) {
 
 }
 
+id = Number(id);
 
-// =============================
+
+// =================================
 // RECHERCHER LA RECETTE
-// =============================
+// =================================
 
-const recette = Object.hasOwn(recettes, id) ? recettes[id] : null;
+const recette = Object.hasOwn(recettes, id)
+    ? recettes[id]
+    : null;
 
 
-// =============================
+// =================================
 // RÉCUPÉRER LES FAVORIS
-// =============================
+// =================================
 
-let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
+function recupererFavoris() {
 
-favoris = favoris.map(String);
+    const nouveaux = JSON.parse(
+        localStorage.getItem(CLE_FAVORIS)
+    );
+
+    const anciens = JSON.parse(
+        localStorage.getItem("favoris")
+    ) || [];
+
+    const favoris = [...new Set(
+        (nouveaux ?? anciens).map(Number)
+    )];
+
+    localStorage.setItem(
+        CLE_FAVORIS,
+        JSON.stringify(favoris)
+    );
+
+    return favoris;
+
+}
 
 
-// =============================
+// =================================
 // AFFICHER LA RECETTE
-// =============================
+// =================================
 
 if (recette) {
 
-    // MÉMORISER LA RECETTE CONSULTÉE
+    // MÉMORISER LA RECETTE
 
     localStorage.setItem("derniereRecette", id);
 
@@ -221,20 +252,27 @@ if (recette) {
 
     // INFORMATIONS GÉNÉRALES
 
-    document.getElementById("tempsRecette").textContent = recette.temps;
+    document.getElementById("tempsRecette").textContent =
+        recette.temps;
 
-    document.getElementById("difficulteRecette").textContent = recette.difficulte;
+    document.getElementById("difficulteRecette").textContent =
+        recette.difficulte;
 
-    document.getElementById("portionsRecette").textContent = recette.portions;
+    document.getElementById("portionsRecette").textContent =
+        recette.portions;
 
-    document.getElementById("prixRecette").textContent = recette.prix;
+    document.getElementById("prixRecette").textContent =
+        recette.prix;
 
 
-    // =============================
+    // =================================
     // AFFICHER LES INGRÉDIENTS
-    // =============================
+    // =================================
 
-    const listeIngredients = document.getElementById("listeIngredients");
+    const listeIngredients =
+        document.getElementById("listeIngredients");
+
+    listeIngredients.innerHTML = "";
 
     recette.ingredients.forEach(ingredient => {
 
@@ -255,11 +293,13 @@ if (recette) {
     });
 
 
-    // =============================
+    // =================================
     // AFFICHER LES ÉTAPES
-    // =============================
+    // =================================
 
     const listeEtapes = document.getElementById("listeEtapes");
+
+    listeEtapes.innerHTML = "";
 
     recette.etapes.forEach((etape, index) => {
 
@@ -284,9 +324,9 @@ if (recette) {
     });
 
 
-    // =============================
+    // =================================
     // AFFICHER LES INFORMATIONS
-    // =============================
+    // =================================
 
     document.getElementById("informationsRecette").innerHTML = `
 
@@ -301,55 +341,62 @@ if (recette) {
     `;
 
 
-    // =============================
-    // GESTION DES FAVORIS
-    // =============================
+    // =================================
+    // GESTION DU BOUTON FAVORI
+    // =================================
 
-    const boutonFavori = document.getElementById("boutonFavori");
-
-    const coeur = boutonFavori.querySelector("i");
+    const boutonFavori =
+        document.getElementById("boutonFavori");
 
     boutonFavori.dataset.favori = id;
 
 
+    // ACTUALISER LE COEUR
+
     function afficherFavori() {
+
+        const favoris = recupererFavoris();
 
         if (favoris.includes(id)) {
 
-            coeur.classList.remove("bi-heart");
+            boutonFavori.innerHTML =
+                '<i class="bi bi-heart-fill"></i>';
 
-            coeur.classList.add("bi-heart-fill");
-
-            boutonFavori.classList.add("actif");
+            boutonFavori.classList.add("actif", "text-danger");
 
             boutonFavori.setAttribute("aria-pressed", "true");
 
-            boutonFavori.setAttribute("aria-label", "Retirer des favoris");
+            boutonFavori.setAttribute(
+                "aria-label",
+                "Retirer des favoris"
+            );
 
         } else {
 
-            coeur.classList.remove("bi-heart-fill");
+            boutonFavori.innerHTML =
+                '<i class="bi bi-heart"></i>';
 
-            coeur.classList.add("bi-heart");
-
-            boutonFavori.classList.remove("actif");
+            boutonFavori.classList.remove("actif", "text-danger");
 
             boutonFavori.setAttribute("aria-pressed", "false");
 
-            boutonFavori.setAttribute("aria-label", "Ajouter aux favoris");
+            boutonFavori.setAttribute(
+                "aria-label",
+                "Ajouter aux favoris"
+            );
 
         }
 
     }
 
 
-    // CLIQUER SUR LE FAVORI
+    // =================================
+    // CLIQUER SUR LE COEUR
+    // =================================
 
     boutonFavori.addEventListener("click", function () {
 
-        favoris = JSON.parse(localStorage.getItem("favoris")) || [];
-
-        favoris = favoris.map(String);
+        let favoris = recupererFavoris();
 
         if (favoris.includes(id)) {
 
@@ -361,36 +408,70 @@ if (recette) {
 
         }
 
-        localStorage.setItem("favoris", JSON.stringify(favoris));
+
+        // SAUVEGARDER LES FAVORIS
+
+        localStorage.setItem(
+            CLE_FAVORIS,
+            JSON.stringify(favoris)
+        );
+
+
+        // ACTUALISER LE COEUR
 
         afficherFavori();
 
     });
 
+
+    // AFFICHAGE INITIAL
+
     afficherFavori();
 
 
-    // =============================
+    // ACTUALISER AU RETOUR SUR LA PAGE
+
+    window.addEventListener("pageshow", afficherFavori);
+
+
+    // SYNCHRONISER ENTRE LES ONGLETS
+
+    window.addEventListener("storage", function (event) {
+
+        if (event.key === CLE_FAVORIS || event.key === null) {
+
+            afficherFavori();
+
+        }
+
+    });
+
+
+    // =================================
     // ENREGISTRER DANS LES COURSES
-    // =============================
+    // =================================
 
-    const boutonCourse = document.getElementById("enregistrerCourse");
+    const boutonCourse =
+        document.getElementById("enregistrerCourse");
 
-    const messageEnregistrement = document.getElementById("messageEnregistrement");
+    const messageEnregistrement =
+        document.getElementById("messageEnregistrement");
 
 
     boutonCourse.addEventListener("click", function () {
 
-        // RÉCUPÉRER LES RECETTES ENREGISTRÉES
+        // RÉCUPÉRER LES COURSES
 
-        let courses = JSON.parse(localStorage.getItem("myCulinaCourses")) || [];
+        let courses = JSON.parse(
+            localStorage.getItem(CLE_COURSES)
+        ) || [];
 
 
-        // VÉRIFIER SI LA RECETTE EXISTE DÉJÀ
+        // VÉRIFIER SI LA RECETTE EXISTE
 
         const recetteExistante = courses.find(element =>
 
-            String(element.id) === String(id)
+            Number(element.id) === id
 
         );
 
@@ -407,7 +488,7 @@ if (recette) {
 
             courses.push({
 
-                id: Number(id),
+                id: id,
 
                 nom: recette.nom,
 
@@ -436,12 +517,15 @@ if (recette) {
         }
 
 
-        // SAUVEGARDER DANS LOCALSTORAGE
+        // SAUVEGARDER LES COURSES
 
-        localStorage.setItem("myCulinaCourses", JSON.stringify(courses));
+        localStorage.setItem(
+            CLE_COURSES,
+            JSON.stringify(courses)
+        );
 
 
-        // AFFICHER LE MESSAGE DE CONFIRMATION
+        // AFFICHER LA CONFIRMATION
 
         messageEnregistrement.classList.remove("d-none");
 
@@ -461,7 +545,9 @@ if (recette) {
 
 } else {
 
+    // =================================
     // RECETTE INTROUVABLE
+    // =================================
 
     document.querySelector("main").innerHTML = `
 

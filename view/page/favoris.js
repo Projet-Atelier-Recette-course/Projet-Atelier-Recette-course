@@ -5,42 +5,68 @@
 const recettesFavoris = {
 
     1: {
+
         nom: "Poulet citron & herbes rôties",
-        image: "../../images/poulet-roti-au-citron-et-herbes-de-provence.jpg",
+        image: "../images/poulet-roti-au-citron-et-herbes-de-provence.jpg",
         temps: "25 min",
         difficulte: "Facile",
         prix: "2,80 €",
         categorie: "Riche en protéines"
+
     },
 
     2: {
+
         nom: "Bowl quinoa, avocat & pois chiches",
         image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
         temps: "20 min",
         difficulte: "Facile",
         prix: "2,60 €",
         categorie: "Équilibré"
+
     },
 
     3: {
+
         nom: "Pâtes crémeuses aux champignons",
         image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600",
         temps: "25 min",
         difficulte: "Facile",
         prix: "2,40 €",
         categorie: "Léger"
+
     },
 
     4: {
+
         nom: "Saumon aux légumes et quinoa",
         image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600",
         temps: "30 min",
         difficulte: "Moyen",
         prix: "3,20 €",
         categorie: "Riche en protéines"
+
     }
 
 };
+
+
+// =================================
+// CLÉ LOCALSTORAGE
+// =================================
+
+const CLE_FAVORIS = "myculinaFavoris";
+
+
+// =================================
+// RÉCUPÉRER LES ÉLÉMENTS HTML
+// =================================
+
+const listeFavoris = document.getElementById("listeFavoris");
+
+const messageVide = document.getElementById("messageVide");
+
+const nombreFavoris = document.getElementById("nombreFavoris");
 
 
 // =================================
@@ -49,218 +75,82 @@ const recettesFavoris = {
 
 function recupererFavoris() {
 
-    return JSON.parse(
-        localStorage.getItem("myculinaFavoris")
+    const nouveaux = JSON.parse(
+        localStorage.getItem(CLE_FAVORIS)
+    );
+
+    const anciens = JSON.parse(
+        localStorage.getItem("favoris")
     ) || [];
+
+    const favoris = [...new Set(
+        (nouveaux ?? anciens).map(Number)
+    )];
+
+    localStorage.setItem(
+        CLE_FAVORIS,
+        JSON.stringify(favoris)
+    );
+
+    return favoris;
 
 }
 
 
 // =================================
-// AJOUTER OU SUPPRIMER UN FAVORI
+// SUPPRIMER UN FAVORI
 // =================================
 
-function modifierFavori(id) {
+function supprimerFavori(id) {
 
     let favoris = recupererFavoris();
 
     id = Number(id);
 
-    if (!recettesFavoris[id]) {
 
-        return;
+    // RETIRER LA RECETTE
 
-    }
-
-    if (favoris.includes(id)) {
-
-        // SUPPRIMER LE FAVORI
-
-        favoris = favoris.filter(favori => favori !== id);
-
-    } else {
-
-        // AJOUTER LE FAVORI
-
-        favoris.push(id);
-
-    }
+    favoris = favoris.filter(favori => favori !== id);
 
 
-    // ENREGISTRER DANS LE LOCALSTORAGE
+    // SAUVEGARDER
 
     localStorage.setItem(
-        "myculinaFavoris",
+        CLE_FAVORIS,
         JSON.stringify(favoris)
     );
 
-}
 
+    // ACTUALISER LA PAGE
 
-// =================================
-// MODIFIER L'APPARENCE DU COEUR
-// =================================
-
-function actualiserCoeur(bouton, id) {
-
-    const favoris = recupererFavoris();
-
-    if (favoris.includes(Number(id))) {
-
-        bouton.innerHTML = '<i class="bi bi-heart-fill"></i>';
-
-        bouton.classList.add("selectionne", "text-danger");
-
-        bouton.setAttribute("aria-label", "Retirer des favoris");
-
-        bouton.setAttribute("aria-pressed", "true");
-
-    } else {
-
-        bouton.innerHTML = '<i class="bi bi-heart"></i>';
-
-        bouton.classList.remove("selectionne", "text-danger");
-
-        bouton.setAttribute("aria-label", "Ajouter aux favoris");
-
-        bouton.setAttribute("aria-pressed", "false");
-
-    }
+    afficherFavoris();
 
 }
 
 
 // =================================
-// FAVORIS DE LA PAGE RECETTE.HTML
-// =================================
-
-function initialiserFavorisRecettes() {
-
-    const cartes = document.querySelectorAll(".recette-item");
-
-    cartes.forEach(carte => {
-
-        const bouton = carte.querySelector(".favori-btn");
-
-        const lien = carte.querySelector(".btn-recette");
-
-        if (bouton && lien) {
-
-            // RÉCUPÉRER L'ID DE LA RECETTE
-
-            const url = new URL(lien.href);
-
-            const id = Number(url.searchParams.get("id"));
-
-            if (!recettesFavoris[id]) {
-
-                return;
-
-            }
-
-
-            // AFFICHER L'ÉTAT DU COEUR
-
-            actualiserCoeur(bouton, id);
-
-
-            // ÉVÉNEMENT AU CLIC
-
-            bouton.addEventListener("click", function () {
-
-                modifierFavori(id);
-
-                actualiserCoeur(bouton, id);
-
-            });
-
-        }
-
-    });
-
-}
-
-
-// =================================
-// FAVORIS DE LA PAGE DETAILS.HTML
-// =================================
-
-function initialiserFavoriDetails() {
-
-    const bouton = document.getElementById("boutonFavori");
-
-    if (bouton) {
-
-        // RÉCUPÉRER L'ID DEPUIS L'URL
-
-        const parametres = new URLSearchParams(
-            window.location.search
-        );
-
-        const id = Number(parametres.get("id"));
-
-        if (!recettesFavoris[id]) {
-
-            return;
-
-        }
-
-
-        // AFFICHER L'ÉTAT DU COEUR
-
-        actualiserCoeur(bouton, id);
-
-
-        // ÉVÉNEMENT AU CLIC
-
-        bouton.addEventListener("click", function () {
-
-            modifierFavori(id);
-
-            actualiserCoeur(bouton, id);
-
-        });
-
-    }
-
-}
-
-
-// =================================
-// AFFICHER LES CARTES DES FAVORIS
+// AFFICHER LES FAVORIS
 // =================================
 
 function afficherFavoris() {
 
-    const liste = document.getElementById("listeFavoris");
-
-    const messageVide = document.getElementById("messageVide");
-
-    const nombreFavoris = document.getElementById("nombreFavoris");
-
-
-    // VÉRIFIER SI ON EST SUR FAVORIS.HTML
-
-    if (!liste || !messageVide || !nombreFavoris) {
-
-        return;
-
-    }
-
-
-    // RÉCUPÉRER LES FAVORIS
+    // RÉCUPÉRER LES RECETTES FAVORITES
 
     const favoris = recupererFavoris().filter(
-        id => recettesFavoris[id]
+
+        id => Object.hasOwn(recettesFavoris, id)
+
     );
 
 
     // VIDER LES ANCIENNES CARTES
 
-    liste.innerHTML = "";
+    listeFavoris.innerHTML = "";
 
 
+    // =================================
     // AFFICHER LE NOMBRE DE FAVORIS
+    // =================================
 
     if (favoris.length <= 1) {
 
@@ -275,7 +165,9 @@ function afficherFavoris() {
     }
 
 
-    // SI AUCUNE RECETTE FAVORITE
+    // =================================
+    // MESSAGE SI AUCUN FAVORI
+    // =================================
 
     if (favoris.length === 0) {
 
@@ -290,7 +182,9 @@ function afficherFavoris() {
     }
 
 
-    // PARCOURIR LES FAVORIS
+    // =================================
+    // CRÉER LES CARTES
+    // =================================
 
     favoris.forEach(id => {
 
@@ -304,7 +198,7 @@ function afficherFavoris() {
         colonne.className = "col";
 
 
-        // CRÉER UNE CARTE BOOTSTRAP
+        // CRÉER LA CARTE
 
         colonne.innerHTML = `
 
@@ -314,7 +208,8 @@ function afficherFavoris() {
 
                 <div class="image-container">
 
-                    <img src="${recette.image}"
+                    <img
+                        src="${recette.image}"
                         class="card-img-top"
                         alt="${recette.nom}">
 
@@ -322,7 +217,7 @@ function afficherFavoris() {
                     <!-- BOUTON FAVORI -->
 
                     <button type="button"
-                        class="favori-btn selectionne"
+                        class="favori-btn selectionne text-danger"
                         aria-label="Retirer des favoris"
                         aria-pressed="true">
 
@@ -344,6 +239,8 @@ function afficherFavoris() {
                     </h5>
 
 
+                    <!-- INFORMATIONS -->
+
                     <p class="infos-recette">
 
                         <i class="bi bi-clock"></i>
@@ -359,6 +256,8 @@ function afficherFavoris() {
                     </p>
 
 
+                    <!-- PRIX -->
+
                     <p class="prix">
 
                         ${recette.prix}
@@ -367,6 +266,8 @@ function afficherFavoris() {
 
                     </p>
 
+
+                    <!-- CATÉGORIE -->
 
                     <p class="categorie">
 
@@ -377,7 +278,7 @@ function afficherFavoris() {
                     </p>
 
 
-                    <!-- LIEN VERS DETAILS.HTML -->
+                    <!-- VOIR LA RECETTE -->
 
                     <a href="details.html?id=${id}"
                         class="btn btn-recette">
@@ -395,22 +296,22 @@ function afficherFavoris() {
         `;
 
 
-        // SUPPRIMER UNE RECETTE FAVORITE
+        // =================================
+        // BOUTON SUPPRIMER FAVORI
+        // =================================
 
         const bouton = colonne.querySelector(".favori-btn");
 
         bouton.addEventListener("click", function () {
 
-            modifierFavori(id);
-
-            afficherFavoris();
+            supprimerFavori(id);
 
         });
 
 
-        // AJOUTER LA CARTE DANS LA PAGE
+        // AJOUTER LA CARTE À LA PAGE
 
-        liste.appendChild(colonne);
+        listeFavoris.appendChild(colonne);
 
     });
 
@@ -418,88 +319,28 @@ function afficherFavoris() {
 
 
 // =================================
-// SYNCHRONISER LES COEURS
+// AFFICHAGE AU CHARGEMENT
 // =================================
 
-function synchroniserFavoris() {
-
-    const cartes = document.querySelectorAll(".recette-item");
-
-    cartes.forEach(carte => {
-
-        const bouton = carte.querySelector(".favori-btn");
-
-        const lien = carte.querySelector(".btn-recette");
-
-        if (bouton && lien) {
-
-            const url = new URL(lien.href);
-
-            const id = Number(url.searchParams.get("id"));
-
-            actualiserCoeur(bouton, id);
-
-        }
-
-    });
-
-
-    // SYNCHRONISER LA PAGE DETAILS
-
-    const boutonDetails = document.getElementById("boutonFavori");
-
-    if (boutonDetails) {
-
-        const parametres = new URLSearchParams(
-            window.location.search
-        );
-
-        const id = Number(parametres.get("id"));
-
-        actualiserCoeur(boutonDetails, id);
-
-    }
-
-
-    // ACTUALISER LA PAGE FAVORIS
-
-    afficherFavoris();
-
-}
+afficherFavoris();
 
 
 // =================================
-// LANCEMENT DES FONCTIONS
+// ACTUALISER AU RETOUR SUR LA PAGE
 // =================================
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    initialiserFavorisRecettes();
-
-    initialiserFavoriDetails();
-
-    afficherFavoris();
-
-});
+window.addEventListener("pageshow", afficherFavoris);
 
 
 // =================================
-// ACTUALISATION LORS DU RETOUR
-// SUR UNE PAGE
-// =================================
-
-window.addEventListener("pageshow", synchroniserFavoris);
-
-
-// =================================
-// SYNCHRONISATION ENTRE ONGLETS
+// SYNCHRONISER ENTRE LES ONGLETS
 // =================================
 
 window.addEventListener("storage", function (event) {
 
-    if (event.key === "myculinaFavoris" || event.key === null) {
+    if (event.key === CLE_FAVORIS || event.key === null) {
 
-        synchroniserFavoris();
+        afficherFavoris();
 
     }
 

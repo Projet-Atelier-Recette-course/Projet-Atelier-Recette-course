@@ -20,62 +20,27 @@ body {
 /* NAVBAR MYCULINA */
 /* ================================= */
 
-.navbar-myculina {
+.navbar {
     background-color: #328957;
-    padding: 8px 0;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-}
-
-.navbar-myculina .navbar-nav {
+    padding: 14px 20px;
     display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-}
-
-.navbar-myculina .nav-item {
-    text-align: center;
-}
-
-.navbar-myculina .nav-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    gap: 5px;
-    color: #c5dfce;
-    font-size: 16px;
-    padding: 5px 10px;
-    transition: 0.3s;
+    gap: 16px;
+    flex-wrap: wrap;
+    line-height: normal;
 }
 
-.navbar-myculina .nav-link i {
-    font-size: 25px;
-}
-
-.navbar-myculina .nav-link span {
-    font-size: 16px;
-}
-
-.navbar-myculina .nav-link:hover {
-    color: white;
-    transform: translateY(-2px);
-}
-
-.navbar-myculina .nav-link.active {
-    color: white;
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
     font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 6px;
 }
 
-
-/* MENU HAMBURGER */
-
-.navbar-myculina .navbar-toggler {
-    border: 1px solid white;
-}
-
-.navbar-myculina .navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+.navbar a:hover,
+.navbar a.actif {
+    background-color: rgba(255, 255, 255, 0.22);
 }
 
 
@@ -329,24 +294,13 @@ body {
 
 @media screen and (max-width: 991.98px) {
 
-    .navbar-myculina .navbar-collapse {
-        padding-top: 15px;
+    .navbar {
+        gap: 10px;
+        padding: 12px 15px;
     }
 
-    .navbar-myculina .navbar-nav {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .navbar-myculina .nav-link {
-        flex-direction: row;
-        justify-content: center;
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .navbar-myculina .nav-link i {
-        font-size: 21px;
+    .navbar a {
+        padding: 6px 10px;
     }
 
     .titre-section h1 {
@@ -365,6 +319,16 @@ body {
 /* ================================= */
 
 @media screen and (max-width: 575.98px) {
+
+    .navbar {
+        gap: 5px;
+        padding: 10px 5px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+        padding: 6px 8px;
+    }
 
     .contenu-principal {
         padding-top: 35px;
@@ -407,7 +371,9 @@ body {
 }
 
 
+/* ================================= */
 /* ACCESSIBILITÉ */
+/* ================================= */
 
 @media (prefers-reduced-motion: reduce) {
 

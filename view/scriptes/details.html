@@ -1,106 +1,36 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>MyCulina - Détails de la recette</title>
 
     <!-- BOOTSTRAP -->
-
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 
     <!-- BOOTSTRAP ICONS -->
-
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- CSS PERSONNEL -->
-
     <link rel="stylesheet" href="../style/details.css">
-
 </head>
 
 <body>
 
     <!-- NAVBAR -->
 
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-myculina sticky-top">
-
-        <div class="container-fluid">
-
-            <!-- MENU MOBILE -->
-
-            <button class="navbar-toggler mx-auto" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#menuNavbar"
-                aria-controls="menuNavbar"
-                aria-expanded="false"
-                aria-label="Ouvrir le menu">
-
-                <span class="navbar-toggler-icon"></span>
-
-            </button>
-
-
-            <!-- LIENS NAVBAR -->
-
-            <div class="collapse navbar-collapse" id="menuNavbar">
-
-                <ul class="navbar-nav w-100">
-
-                    <li class="nav-item flex-fill">
-                        <a class="nav-link" href="index.html">
-                            <i class="bi bi-house-door"></i>
-                            <span>Accueil</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item flex-fill">
-                        <a class="nav-link" href="recette.html">
-                            <i class="bi bi-egg-fried"></i>
-                            <span>Plat</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item flex-fill">
-                        <a class="nav-link active" href="details.html">
-                            <i class="bi bi-journal-bookmark"></i>
-                            <span>Recettes</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item flex-fill">
-                        <a class="nav-link" href="course.html">
-                            <i class="bi bi-book"></i>
-                            <span>Course</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item flex-fill">
-                        <a class="nav-link" href="favoris.html">
-                            <i class="bi bi-heart"></i>
-                            <span>Favoris</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item flex-fill">
-                        <a class="nav-link" href="profil.html">
-                            <i class="bi bi-person"></i>
-                            <span>Profil</span>
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
+    <nav class="navbar">
+        <a href="accueil.html">Accueil</a>
+        <a href="recette.html">Plat</a>
+        <a href="details.html" class="actif">Recettes</a>
+        <a href="course.html">Course</a>
+        <a href="favoris.html">Favoris</a>
+        <a href="profil.html">Profil</a>
+        <a href="planning.html">Planning</a>
     </nav>
 
 
@@ -120,7 +50,6 @@
                         class="w-100 rounded-4 detail-img"
                         alt="Image de la recette">
 
-
                     <!-- RETOUR AUX PLATS -->
 
                     <a href="recette.html"
@@ -130,7 +59,6 @@
                         <i class="bi bi-arrow-left"></i>
 
                     </a>
-
 
                     <!-- FAVORI -->
 
@@ -157,24 +85,18 @@
                 <p class="text-secondary d-flex flex-wrap gap-3">
 
                     <span>
-
                         <i class="bi bi-clock"></i>
                         <span id="tempsRecette"></span>
-
                     </span>
 
                     <span>
-
                         <i class="bi bi-person-workspace"></i>
                         <span id="difficulteRecette"></span>
-
                     </span>
 
                     <span>
-
                         <i class="bi bi-people"></i>
                         <span id="portionsRecette"></span>
-
                     </span>
 
                 </p>
@@ -357,7 +279,6 @@
     <!-- BOOTSTRAP JAVASCRIPT -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 
     <!-- JAVASCRIPT PERSONNEL -->
 

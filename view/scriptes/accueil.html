@@ -1,70 +1,181 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyCulina - Connexion & Inscription</title>
-  <link rel="stylesheet" href="../style/accueil.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyCulina - Connexion & Inscription</title>
+
+    <link rel="stylesheet" href="../style/accueil.css">
 </head>
+
 <body>
 
-  <nav class="navbar">
-    <a href="accueil.html" class="actif">Accueil</a>
-    <a href="recette.html">Recettes</a>
-    <a href="course.html">Course</a>
-    <a href="favoris.html">Favoris</a>
-    <a href="profil.html">Profil</a>
-    <a href="planning.html">Planning</a>
-  </nav>
+    <!-- NAVBAR -->
 
-  <main class="page-centre">
-    <div class="carte-compte">
-      <h1>MyCulina</h1>
-      <p class="sous-titre">Connecte-toi ou crée un compte pour accéder aux recettes.</p>
+    <nav class="navbar">
+        <a href="accueil.html" class="actif">Accueil</a>
+        <a href="recette.html">Plat</a>
+        <a href="details.html">Recettes</a>
+        <a href="course.html">Course</a>
+        <a href="favoris.html">Favoris</a>
+        <a href="profil.html">Profil</a>
+        <a href="planning.html">Planning</a>
+    </nav>
 
-      <!-- Bloc affiché si déjà connecté -->
-      <div id="blocConnecte" class="bloc-connecte" style="display: none;">
-        <p class="texte-statut">Connecté en tant que : <strong id="nomConnecte"></strong></p>
-        <a href="recette.html" class="btn-principal">Aller aux recettes</a>
-        <a href="profil.html" class="btn-secondaire">Voir mon profil</a>
-        <button type="button" class="btn-rouge" onclick="deconnexion()">Déconnexion</button>
-      </div>
 
-      <!-- Bloc Connexion / Inscription -->
-      <div id="blocFormulaires">
-        <div class="boutons-choix">
-          <button type="button" id="btnOngletConnexion" class="btn-onglet actif" onclick="ouvrirConnexion()">Connexion</button>
-          <button type="button" id="btnOngletInscription" class="btn-onglet" onclick="ouvrirInscription()">Inscription</button>
+    <!-- CONTENU PRINCIPAL -->
+
+    <main class="page-centre">
+
+        <div class="carte-compte">
+
+            <h1>MyCulina</h1>
+
+            <p class="sous-titre">
+                Connecte-toi ou crée un compte pour accéder aux recettes.
+            </p>
+
+
+            <!-- UTILISATEUR DÉJÀ CONNECTÉ -->
+
+            <div id="blocConnecte" class="bloc-connecte"
+                style="display: none;">
+
+                <p class="texte-statut">
+                    Connecté en tant que :
+                    <strong id="nomConnecte"></strong>
+                </p>
+
+                <a href="recette.html" class="btn-principal">
+                    Aller aux recettes
+                </a>
+
+                <a href="profil.html" class="btn-secondaire">
+                    Voir mon profil
+                </a>
+
+                <button type="button" class="btn-rouge"
+                    onclick="deconnexion()">
+
+                    Déconnexion
+
+                </button>
+
+            </div>
+
+
+            <!-- CONNEXION ET INSCRIPTION -->
+
+            <div id="blocFormulaires">
+
+                <div class="boutons-choix">
+
+                    <button type="button"
+                        id="btnOngletConnexion"
+                        class="btn-onglet actif"
+                        onclick="ouvrirConnexion()">
+
+                        Connexion
+
+                    </button>
+
+                    <button type="button"
+                        id="btnOngletInscription"
+                        class="btn-onglet"
+                        onclick="ouvrirInscription()">
+
+                        Inscription
+
+                    </button>
+
+                </div>
+
+
+                <!-- FORMULAIRE DE CONNEXION -->
+
+                <form id="formConnexion"
+                    onsubmit="seConnecter(event)">
+
+                    <label for="emailConnexion">
+                        Email
+                    </label>
+
+                    <input type="email"
+                        id="emailConnexion"
+                        placeholder="exemple@mail.com"
+                        required>
+
+                    <label for="mdpConnexion">
+                        Mot de passe
+                    </label>
+
+                    <input type="password"
+                        id="mdpConnexion"
+                        placeholder="••••••••"
+                        required>
+
+                    <button type="submit" class="btn-principal">
+                        Se connecter
+                    </button>
+
+                </form>
+
+
+                <!-- FORMULAIRE D'INSCRIPTION -->
+
+                <form id="formInscription"
+                    style="display: none;"
+                    onsubmit="sinscrire(event)">
+
+                    <label for="nomInscription">
+                        Prénom
+                    </label>
+
+                    <input type="text"
+                        id="nomInscription"
+                        placeholder="Ex : Sarah"
+                        required>
+
+                    <label for="emailInscription">
+                        Email
+                    </label>
+
+                    <input type="email"
+                        id="emailInscription"
+                        placeholder="exemple@mail.com"
+                        required>
+
+                    <label for="mdpInscription">
+                        Mot de passe
+                    </label>
+
+                    <input type="password"
+                        id="mdpInscription"
+                        placeholder="Mot de passe"
+                        required>
+
+                    <button type="submit" class="btn-principal">
+                        S'inscrire
+                    </button>
+
+                </form>
+
+            </div>
+
+            <p id="messageAccueil" class="message"></p>
+
         </div>
 
-        <form id="formConnexion" onsubmit="seConnecter(event)">
-          <label for="emailConnexion">Email</label>
-          <input type="email" id="emailConnexion" placeholder="exemple@mail.com" required>
+    </main>
 
-          <label for="mdpConnexion">Mot de passe</label>
-          <input type="password" id="mdpConnexion" placeholder="••••••••" required>
 
-          <button type="submit" class="btn-principal">Se connecter</button>
-        </form>
+    <!-- JAVASCRIPT -->
 
-        <form id="formInscription" style="display: none;" onsubmit="sinscrire(event)">
-          <label for="nomInscription">Prénom</label>
-          <input type="text" id="nomInscription" placeholder="Ex : Sarah" required>
+    <script src="../page/accueil.js"></script>
 
-          <label for="emailInscription">Email</label>
-          <input type="email" id="emailInscription" placeholder="exemple@mail.com" required>
-
-          <label for="mdpInscription">Mot de passe</label>
-          <input type="password" id="mdpInscription" placeholder="Mot de passe" required>
-
-          <button type="submit" class="btn-principal">S'inscrire</button>
-        </form>
-      </div>
-
-      <p id="messageAccueil" class="message"></p>
-    </div>
-  </main>
-
-  <script src="../page/accueil.js"></script>
 </body>
+
 </html>

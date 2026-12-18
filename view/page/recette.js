@@ -1,186 +1,144 @@
-
-// =============================
-// RÉCUPÉRER LES FAVORIS
-// =============================
-
-let favoris = JSON.parse(localStorage.getItem("favoris")) || [];
-
-favoris = favoris.map(String);
-
-const boutonsFavoris = document.querySelectorAll(".favori-btn");
-
-
-// =============================
-// GESTION DES FAVORIS
-// =============================
-
-boutonsFavoris.forEach(bouton => {
-
-    const carte = bouton.closest(".recette-item");
-
-    const id = carte.dataset.id;
-
-
-    // AFFICHER LE FAVORI
-
-    function afficherFavori() {
-
-        if (favoris.includes(id)) {
-
-            bouton.classList.add("selectionne");
-
-            bouton.innerHTML = '<i class="bi bi-heart-fill"></i>';
-
-            bouton.setAttribute("aria-pressed", "true");
-
-            bouton.setAttribute("aria-label", "Retirer des favoris");
-
-        } else {
-
-            bouton.classList.remove("selectionne");
-
-            bouton.innerHTML = '<i class="bi bi-heart"></i>';
-
-            bouton.setAttribute("aria-pressed", "false");
-
-            bouton.setAttribute("aria-label", "Ajouter aux favoris");
-
-        }
-
-    }
-
-
-    // CLIQUER SUR LE CŒUR
-
-    bouton.addEventListener("click", function () {
-
-        favoris = JSON.parse(localStorage.getItem("favoris")) || [];
-
-        favoris = favoris.map(String);
-
-        if (favoris.includes(id)) {
-
-            favoris = favoris.filter(favori => favori !== id);
-
-        } else {
-
-            favoris.push(id);
-
-        }
-
-
-        // SAUVEGARDER
-
-        localStorage.setItem("favoris", JSON.stringify(favoris));
-
-        afficherFavori();
-
-    });
-
-    afficherFavori();
-
-});
-
-
-// =============================
-// MÉMORISER LE DERNIER PLAT
-// =============================
-
-const boutonsRecettes = document.querySelectorAll(".btn-recette");
-
-boutonsRecettes.forEach(bouton => {
-
-    bouton.addEventListener("click", function () {
-
-        const carte = bouton.closest(".recette-item");
-
-        const id = carte.dataset.id;
-
-        localStorage.setItem("derniereRecette", id);
-
-    });
-
-});
-
-
-// =============================
-// FILTRES
-// =============================
+// =================================
+// RÉCUPÉRER LES ÉLÉMENTS HTML
+// =================================
 
 const filtres = document.querySelectorAll(".filtre");
 
-const recettesAffichees = document.querySelectorAll(".recette-item");
+const cartes = document.querySelectorAll(".recette-item");
 
 const aucunPlat = document.getElementById("aucunPlat");
 
+const CLE_FAVORIS = "myculinaFavoris";
 
-filtres.forEach(filtre => {
 
-    filtre.addEventListener("click", function () {
+// =================================
+// RÉCUPÉRER LES FAVORIS
+// =================================
 
-        filtres.forEach(bouton => {
+function recupererFavoris() {
 
-            bouton.classList.remove("actif");
+    const nouveaux = JSON.parse(
+        localStorage.getItem(CLE_FAVORIS)
+    );
+
+    const anciens = JSON.parse(
+        localStorage.getItem("favoris")
+    ) || [];
+
+    const favoris = [...new Set(
+        (nouveaux ?? anciens).map(Number)
+    )];
+
+    localStorage.setItem(
+        CLE_FAVORIS,
+        JSON.stringify(favoris)
+    );
+
+    return favoris;
+
+}
+
+
+// =================================
+// GESTION DES FILTRES
+// =================================
+
+filtres.forEach(bouton => {
+
+    bouton.addEventListener("click", function () {
+
+        // RETIRER LA CLASSE ACTIF
+
+        filtres.forEach(filtre => {
+
+            filtre.classList.remove("actif");
 
         });
 
-        this.classList.add("actif");
 
-        const type = this.dataset.filtre;
+        // ACTIVER LE FILTRE CLIQUÉ
 
-        let nombrePlats = 0;
-
-
-        recettesAffichees.forEach(recette => {
-
-            const prix = Number(recette.dataset.prix);
-
-            const temps = Number(recette.dataset.temps);
-
-            const proteines = recette.dataset.proteines;
-
-            let afficher = true;
+        bouton.classList.add("actif");
 
 
-            if (type === "moins3") {
+        // RÉCUPÉRER LE FILTRE
 
-                afficher = prix < 3;
+        const filtre = bouton.dataset.filtre;
+
+        let nombreVisible = 0;
+
+
+        // PARCOURIR LES RECETTES
+
+        cartes.forEach(carte => {
+
+            const prix = Number(carte.dataset.prix);
+
+            const temps = Number(carte.dataset.temps);
+
+            const proteines = carte.dataset.proteines;
+
+            let afficher = false;
+
+
+            // APPLIQUER LE FILTRE
+
+            switch (filtre) {
+
+                case "tous":
+
+                    afficher = true;
+                    break;
+
+
+                case "moins3":
+
+                    afficher = prix < 3;
+                    break;
+
+
+                case "3a5":
+
+                    afficher = prix >= 3 && prix < 5;
+                    break;
+
+
+                case "5a8":
+
+                    afficher = prix >= 5 && prix <= 8;
+                    break;
+
+
+                case "rapide":
+
+                    afficher = temps < 30;
+                    break;
+
+
+                case "proteines":
+
+                    afficher = proteines === "oui";
+                    break;
+
+
+                default:
+
+                    afficher = true;
 
             }
 
-            if (type === "3a5") {
 
-                afficher = prix >= 3 && prix <= 5;
-
-            }
-
-            if (type === "5a8") {
-
-                afficher = prix >= 5 && prix <= 8;
-
-            }
-
-            if (type === "rapide") {
-
-                afficher = temps < 30;
-
-            }
-
-            if (type === "proteines") {
-
-                afficher = proteines === "oui";
-
-            }
-
-
-            // AFFICHER OU MASQUER LE PLAT
-
-            recette.style.display = afficher ? "" : "none";
-
+            // AFFICHER OU MASQUER LA CARTE
 
             if (afficher) {
 
-                nombrePlats++;
+                carte.classList.remove("d-none");
+
+                nombreVisible++;
+
+            } else {
+
+                carte.classList.add("d-none");
 
             }
 
@@ -189,16 +147,173 @@ filtres.forEach(filtre => {
 
         // MESSAGE SI AUCUN PLAT
 
-        if (nombrePlats === 0) {
+        if (aucunPlat) {
 
-            aucunPlat.classList.remove("d-none");
+            if (nombreVisible === 0) {
 
-        } else {
+                aucunPlat.classList.remove("d-none");
 
-            aucunPlat.classList.add("d-none");
+            } else {
+
+                aucunPlat.classList.add("d-none");
+
+            }
 
         }
 
     });
+
+});
+
+
+// =================================
+// MODIFIER UN FAVORI
+// =================================
+
+function modifierFavori(id) {
+
+    let favoris = recupererFavoris();
+
+    id = Number(id);
+
+
+    if (favoris.includes(id)) {
+
+        favoris = favoris.filter(favori => favori !== id);
+
+    } else {
+
+        favoris.push(id);
+
+    }
+
+
+    // SAUVEGARDER
+
+    localStorage.setItem(
+        CLE_FAVORIS,
+        JSON.stringify(favoris)
+    );
+
+}
+
+
+// =================================
+// ACTUALISER LE COEUR
+// =================================
+
+function actualiserCoeur(bouton, id) {
+
+    const favoris = recupererFavoris();
+
+    if (favoris.includes(Number(id))) {
+
+        bouton.innerHTML = '<i class="bi bi-heart-fill"></i>';
+
+        bouton.classList.add("selectionne", "text-danger");
+
+        bouton.setAttribute("aria-pressed", "true");
+
+        bouton.setAttribute(
+            "aria-label",
+            "Retirer des favoris"
+        );
+
+    } else {
+
+        bouton.innerHTML = '<i class="bi bi-heart"></i>';
+
+        bouton.classList.remove("selectionne", "text-danger");
+
+        bouton.setAttribute("aria-pressed", "false");
+
+        bouton.setAttribute(
+            "aria-label",
+            "Ajouter aux favoris"
+        );
+
+    }
+
+}
+
+
+// =================================
+// INITIALISER LES BOUTONS FAVORIS
+// =================================
+
+cartes.forEach(carte => {
+
+    const bouton = carte.querySelector(".favori-btn");
+
+    const id = Number(carte.dataset.id);
+
+    if (!bouton || !id) {
+
+        return;
+
+    }
+
+
+    // AFFICHER L'ÉTAT DU COEUR
+
+    actualiserCoeur(bouton, id);
+
+
+    // ÉVÉNEMENT AU CLIC
+
+    bouton.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        modifierFavori(id);
+
+        actualiserCoeur(bouton, id);
+
+    });
+
+});
+
+
+// =================================
+// SYNCHRONISER LES FAVORIS
+// =================================
+
+function synchroniserFavoris() {
+
+    cartes.forEach(carte => {
+
+        const bouton = carte.querySelector(".favori-btn");
+
+        const id = Number(carte.dataset.id);
+
+        if (bouton && id) {
+
+            actualiserCoeur(bouton, id);
+
+        }
+
+    });
+
+}
+
+
+// =================================
+// ACTUALISER AU RETOUR SUR LA PAGE
+// =================================
+
+window.addEventListener("pageshow", synchroniserFavoris);
+
+
+// =================================
+// SYNCHRONISER ENTRE LES ONGLETS
+// =================================
+
+window.addEventListener("storage", function (event) {
+
+    if (event.key === CLE_FAVORIS || event.key === null) {
+
+        synchroniserFavoris();
+
+    }
 
 });

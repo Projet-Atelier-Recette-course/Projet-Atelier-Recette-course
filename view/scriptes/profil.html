@@ -1,57 +1,127 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyCulina - Mes Recettes</title>
-  <link rel="stylesheet" href="../style/profil.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyCulina - Mes Recettes</title>
+
+    <link rel="stylesheet" href="../style/profil.css">
 </head>
+
 <body>
 
-  <nav class="navbar">
-    <a href="accueil.html">Accueil</a>
-    <a href="recette.html">Recettes</a>
-    <a href="course.html">Course</a>
-    <a href="favoris.html">Favoris</a>
-    <a href="profil.html" class="actif">Profil</a>
-    <a href="planning.html">Planning</a>
-  </nav>
+    <!-- NAVBAR -->
 
-  <header class="banniere-profil">
-    <div class="banniere-profil-texte">
-      <h1>Mes recettes</h1>
-      <p>Ajoute tes propres recettes avec le temps et les étapes de préparation.</p>
-    </div>
-  </header>
+    <nav class="navbar">
+        <a href="accueil.html">Accueil</a>
+        <a href="recette.html">Plat</a>
+        <a href="details.html">Recettes</a>
+        <a href="course.html">Course</a>
+        <a href="favoris.html">Favoris</a>
+        <a href="profil.html" class="actif">Profil</a>
+        <a href="planning.html">Planning</a>
+    </nav>
 
-  <main class="conteneur">
-    <section class="carte">
-      <h2>Ajouter une recette</h2>
 
-      <div class="grille-2">
-        <div>
-          <label for="nomRecette">Nom de la recette</label>
-          <input type="text" id="nomRecette" placeholder="Ex : Riz sauté aux légumes">
+    <!-- BANNIÈRE -->
+
+    <header class="banniere-profil">
+
+        <div class="banniere-profil-texte">
+
+            <h1>Mes recettes</h1>
+
+            <p>
+                Ajoute tes propres recettes avec le temps
+                et les étapes de préparation.
+            </p>
+
         </div>
-        <div>
-          <label for="tempsRecette">Temps de préparation</label>
-          <input type="text" id="tempsRecette" placeholder="Ex : 20 min">
-        </div>
-      </div>
 
-      <label for="etapesRecette">Étapes de la recette</label>
-      <textarea id="etapesRecette" rows="4" placeholder="Écris les étapes simplement..."></textarea>
+    </header>
 
-      <button type="button" class="btn-vert" onclick="ajouterRecette()">Ajouter la recette</button>
-      <p id="msgRecette" class="message"></p>
-    </section>
 
-    <section class="carte">
-      <h2>Liste de mes recettes</h2>
-      <div id="listeMesRecettes" class="liste-recettes"></div>
-    </section>
-  </main>
+    <!-- CONTENU PRINCIPAL -->
 
-  <script src="../page/profil.js"></script>
+    <main class="conteneur">
+
+        <!-- AJOUTER UNE RECETTE -->
+
+        <section class="carte">
+
+            <h2>Ajouter une recette</h2>
+
+            <div class="grille-2">
+
+                <div>
+
+                    <label for="nomRecette">
+                        Nom de la recette
+                    </label>
+
+                    <input type="text"
+                        id="nomRecette"
+                        placeholder="Ex : Riz sauté aux légumes">
+
+                </div>
+
+                <div>
+
+                    <label for="tempsRecette">
+                        Temps de préparation
+                    </label>
+
+                    <input type="text"
+                        id="tempsRecette"
+                        placeholder="Ex : 20 min">
+
+                </div>
+
+            </div>
+
+            <label for="etapesRecette">
+                Étapes de la recette
+            </label>
+
+            <textarea id="etapesRecette"
+                rows="4"
+                placeholder="Écris les étapes simplement..."></textarea>
+
+            <button type="button"
+                class="btn-vert"
+                onclick="ajouterRecette()">
+
+                Ajouter la recette
+
+            </button>
+
+            <p id="msgRecette" class="message"></p>
+
+        </section>
+
+
+        <!-- LISTE DES RECETTES PERSONNELLES -->
+
+        <section class="carte">
+
+            <h2>Liste de mes recettes</h2>
+
+            <div id="listeMesRecettes"
+                class="liste-recettes">
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../page/profil.js"></script>
+
 </body>
+
 </html>
